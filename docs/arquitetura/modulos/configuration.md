@@ -2,7 +2,7 @@
 
 O módulo `app/antennas/configuration/` permite consultar os parâmetros do controlador, verificar um endereço MODBUS e solicitar alterações. O controlador é a fonte da configuração; o backend mantém uma cópia temporária para evitar leituras repetidas no barramento.
 
-A alteração passa pelo mesmo fluxo de comandos usado no controle das antenas. Este módulo valida o pedido e registra a intenção; o executor de comandos escreve no equipamento e verifica o resultado.
+A alteração passa pelo mesmo fluxo de comandos usado no controle das antenas. Este módulo valida o pedido e registra a intenção; o executor de comandos escreve no equipamento e verifica o resultado. Para realizar essas operações pela interface, consulte o [procedimento de configuração e manutenção](../../manual/configuracao-controlador.md).
 
 ## Consultar a configuração
 

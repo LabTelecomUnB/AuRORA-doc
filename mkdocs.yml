@@ -121,4 +121,17 @@ nav:
     - Ícones: id_visual/icons.md
     - Grid: id_visual/grid.md
   - Hardware: guilhermo/doc_hardware.md
-
+  - Manual do usuário:
+    - manual/index.md
+    - Acesso e sessão: manual/acesso.md
+    - Monitoramento das antenas: manual/antenas.md
+    - Controle manual: manual/controle.md
+    - Satélites e previsão de passagens: manual/satelites.md
+    - Rastreamentos: manual/rastreamentos.md
+    - Histórico e diagnóstico: manual/historico-diagnostico.md
+    - Administração de antenas: manual/administracao-antenas.md
+    - Configuração e manutenção: manual/configuracao-controlador.md
+    - Catálogo e usuários: manual/administracao-catalogo-usuarios.md
+    - Auditoria: manual/auditoria.md
+    - Solução de problemas: manual/problemas.md
+    - Glossário: manual/glossario.md
