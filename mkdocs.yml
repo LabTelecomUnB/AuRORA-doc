@@ -12,7 +12,10 @@ extra_css:
 
 extra_javascript:
   - https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js
+  - https://unpkg.com/mermaid@11/dist/mermaid.min.js
   - javascripts/tablesort.js
+  - javascripts/mermaid.js
+  - javascripts/diagrams.js
   - javascripts/logo-theme.js
 
 
@@ -29,6 +32,7 @@ theme:
     - navigation.tabs
     - navigation.tabs.sticky
     - navigation.instant
+    - navigation.indexes
     - navigation.top
 
   hide: 
@@ -64,6 +68,11 @@ markdown_extensions:
   - attr_list
   - md_in_html
   - mdx_math
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
@@ -84,6 +93,27 @@ nav:
     - Priorização: requisitos/priorizacao.md
     - Histórias de usuário: requisitos/historias_de_usuario.md
     - Backlog: requisitos/backlog.md
+  - Arquitetura:
+    - arquitetura/index.md
+    - Backend: arquitetura/backend.md
+    - Frontend: arquitetura/frontend.md
+    - Banco de dados: arquitetura/dados.md
+    - Fluxos de operação: arquitetura/fluxos-comandos.md
+    - Módulos do backend:
+      - arquitetura/modulos/index.md
+      - Autenticação e sessões: arquitetura/modulos/auth.md
+      - Usuários e perfis: arquitetura/modulos/users.md
+      - Antenas:
+        - Cadastro e bloqueio: arquitetura/modulos/antennas.md
+        - Comandos e coordenação: arquitetura/modulos/commands.md
+        - Configuração do controlador: arquitetura/modulos/configuration.md
+        - Telemetria, falhas e posições: arquitetura/modulos/telemetry.md
+        - Notificações e SSE: arquitetura/modulos/realtime.md
+        - Hardware e barramento MODBUS: arquitetura/modulos/hardware.md
+      - Satélites e dados orbitais: arquitetura/modulos/satellites.md
+      - Rastreamento e passagens: arquitetura/modulos/tracking.md
+      - Meteorologia: arquitetura/modulos/weather.md
+      - Auditoria: arquitetura/modulos/audit.md
   - Identidade Visual:
     - Logo: id_visual/logo.md
     - Cores: id_visual/cores.md
