@@ -1,0 +1,2846 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://labtelecomunb.github.io/AuRORA-doc/arquitetura/modulos/telemetry/">
+      
+      
+        <link rel="prev" href="../configuration/">
+      
+      
+        <link rel="next" href="../realtime/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Telemetria, falhas e posições - AuRORA</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#telemetria-falhas-e-posicoes" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../../.." title="AuRORA" class="md-header__button md-logo" aria-label="AuRORA" data-md-component="logo">
+      <img src="../../../assets/images/favicon.png" alt="Logo" />
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AuRORA
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Telemetria, falhas e posições
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal"  aria-label="Modo Claro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo Claro" for="__palette_1" hidden>
+        <?xml version="1.0" ?><!DOCTYPE svg  PUBLIC '-//W3C//DTD SVG 1.1//EN'  'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'><svg enable-background="new 0 0 32 32" version="1.1" viewBox="0 0 32 32" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="Layer_2"/><g id="Layer_3"/><g id="Layer_4"/><g id="Layer_5"/><g id="Layer_6"/><g id="Layer_7"/><g id="Layer_8"/><g id="Layer_9"/><g id="Layer_10"/><g id="Layer_11"/><g id="Layer_12"/><g id="Layer_13"/><g id="Layer_14"/><g id="Layer_15"/><g id="Layer_16"/><g id="Layer_17"/><g id="Layer_18"><g><g><path d="M14.9,10.5c-0.8,0.8-1.3,1.7-1.6,2.6c-0.1,0.3-0.4,0.6-0.7,0.7c-0.1,0-0.2,0-0.2,0     c-0.3,0-0.5-0.1-0.7-0.3C10.7,12.5,9.4,12,8,12c-1,0-2,0.3-2.8,0.8C5,13,4.7,13.1,4.5,13c-0.3-0.1-0.5-0.2-0.6-0.5     c-0.4-0.7-0.8-1.5-1-2.3C2,6.5,3.8,2.8,7.3,1.1C7.6,0.9,8,1,8.3,1.2c0.3,0.2,0.5,0.6,0.4,0.9c-0.1,0.7,0,1.4,0.1,2     c0.6,2.6,2.8,4.5,5.5,4.7c0.4,0,0.7,0.3,0.9,0.7C15.2,9.8,15.1,10.3,14.9,10.5z" fill="#FFC10A"/></g></g><g><path d="M31,15c0,5-4.5,9-10,9H8c-3.9,0-7-3.1-7-7c0-2.3,1.2-4.5,3.1-5.8c2.3-1.6,5.5-1.5,7.8,0    c0.4-0.7,0.9-1.4,1.5-2.1C15.3,7.1,18.1,6,21,6C26.5,6,31,10,31,15z" fill="#607C8B"/></g></g><g id="Layer_19"/><g id="Layer_20"/><g id="Layer_21"/><g id="Layer_22"/><g id="Layer_23"/><g id="Layer_24"/><g id="Layer_25"/><g id="Wearher"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="teal"  aria-label="Modo Escuro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo Escuro" for="__palette_0" hidden>
+        <?xml version="1.0" ?><svg data-name="Layer 1" id="Layer_1" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><style>.cls-1{fill:#efcc00;}.cls-2{fill:none;stroke:#efcc00;stroke-linecap:round;stroke-miterlimit:10;stroke-width:3px;}</style></defs><title/><circle class="cls-1" cx="32" cy="32" r="17"/><line class="cls-2" x1="32" x2="32" y1="5" y2="11"/><line class="cls-2" x1="32" x2="32" y1="53" y2="59"/><line class="cls-2" x1="59" x2="53" y1="32" y2="32"/><line class="cls-2" x1="11" x2="5" y1="32" y2="32"/><line class="cls-2" x1="51.09" x2="46.85" y1="12.91" y2="17.15"/><line class="cls-2" x1="17.15" x2="12.91" y1="46.85" y2="51.09"/><line class="cls-2" x1="51.09" x2="46.85" y1="51.09" y2="46.85"/><line class="cls-2" x1="17.15" x2="12.91" y1="17.15" y2="12.91"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/LabTelecomUnB/AuRORA-doc" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AuRORA-doc
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Início
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../guias/documentacao/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guias de Contribuição
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../requisitos/perfil_do_usuario/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Requisitos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Arquitetura
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../id_visual/logo/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Identidade Visual
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../guilhermo/doc_hardware/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Hardware
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../manual/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Manual do usuário
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="AuRORA" class="md-nav__button md-logo" aria-label="AuRORA" data-md-component="logo">
+      <img src="../../../assets/images/favicon.png" alt="Logo" />
+    </a>
+    AuRORA
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/LabTelecomUnB/AuRORA-doc" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AuRORA-doc
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guias de Contribuição
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guias de Contribuição
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guias/documentacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requisitos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Requisitos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../requisitos/perfil_do_usuario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Perfil dos usuários
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../requisitos/entrevistas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrevistas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../requisitos/introspeccao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introspecção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../requisitos/requisitos_elicitados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requisitos elicitados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../requisitos/priorizacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Priorização
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../requisitos/historias_de_usuario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Histórias de usuário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitetura
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Arquitetura
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../frontend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Banco de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fluxos-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fluxos de operação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Módulos do backend
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Módulos do backend
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../auth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autenticação e sessões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usuários e perfis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_6_4" id="__nav_4_6_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Antenas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_6_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Antenas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../antennas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cadastro e bloqueio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandos e coordenação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuração do controlador
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Telemetria, falhas e posições
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Telemetria, falhas e posições
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#regras-operacionais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regras operacionais
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Regras operacionais">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aquisicao-e-distribuicao-das-leituras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aquisição e distribuição das leituras
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#estado-atual-e-frescor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estado atual e frescor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#falhas-historico-e-retomada-da-comunicacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Falhas, histórico e retomada da comunicação
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#maquina-de-estados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Máquina de estados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persistencia-e-ciclo-de-vida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persistência e ciclo de vida
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrama-de-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrama de classes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#classes-e-contratos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Classes e contratos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#funcoes-e-regras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funções e regras
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modelos-e-tipos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelos e tipos
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../realtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notificações e SSE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware e barramento MODBUS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../satellites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Satélites e dados orbitais
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rastreamento e passagens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weather/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meteorologia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Auditoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identidade Visual
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Identidade Visual
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../id_visual/logo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../id_visual/cores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../id_visual/tipografia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fontes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../id_visual/icons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ícones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../id_visual/grid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guilhermo/doc_hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../manual/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual do usuário
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Manual do usuário
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/acesso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acesso e sessão
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/antenas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoramento das antenas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/controle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Controle manual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/satelites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Satélites e previsão de passagens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/rastreamentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rastreamentos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/historico-diagnostico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Histórico e diagnóstico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/administracao-antenas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administração de antenas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/configuracao-controlador/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuração e manutenção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/administracao-catalogo-usuarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catálogo e usuários
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/auditoria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Auditoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/problemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solução de problemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/glossario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#regras-operacionais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regras operacionais
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Regras operacionais">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aquisicao-e-distribuicao-das-leituras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aquisição e distribuição das leituras
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#estado-atual-e-frescor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estado atual e frescor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#falhas-historico-e-retomada-da-comunicacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Falhas, histórico e retomada da comunicação
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#maquina-de-estados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Máquina de estados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persistencia-e-ciclo-de-vida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persistência e ciclo de vida
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrama-de-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrama de classes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#classes-e-contratos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Classes e contratos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#funcoes-e-regras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funções e regras
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modelos-e-tipos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelos e tipos
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="telemetria-falhas-e-posicoes">Telemetria, falhas e posições</h1>
+<p>A telemetria é o conjunto de leituras que o controlador fornece sobre a antena: posição, movimento, alarmes e condições de funcionamento. O backend consulta essas informações periodicamente para apresentar o estado atual, verificar o resultado dos comandos e registrar falhas e posições ao longo do tempo.</p>
+<p>Cada leitura tem um instante de aquisição. Isso permite distinguir uma antena que acabou de responder de outra cuja última resposta já está antiga, mesmo que ambas tenham informado a mesma posição.</p>
+<p><strong>Localização:</strong> <code>app/antennas/telemetry/</code>, <code>app/antennas/faults/</code>, <code>app/antennas/history/</code>.</p>
+<h2 id="regras-operacionais">Regras operacionais</h2>
+<h3 id="aquisicao-e-distribuicao-das-leituras">Aquisição e distribuição das leituras</h3>
+<p>O monitoramento consulta os controladores em sequência e associa cada resposta aos instantes em que a consulta começou e terminou. A nova leitura atualiza o estado em memória e avisa ao executor de comandos que há informação disponível para decidir o próximo passo.</p>
+<p>A mesma leitura alimenta a avaliação de falhas e o histórico de posições. Depois desse processamento, o sistema publica as atualizações de telemetria e avalia as mudanças de estado que precisam ser notificadas. Esses componentes são chamados diretamente pela ingestão; o broker distribui as notificações aos navegadores.</p>
+<p>Na implementação, <code>TelemetryPoller.scan_once()</code> recarrega a lista de antenas e avalia a validade das leituras antes da varredura. Se um controlador não responder, aplica um intervalo de espera individual antes de consultá-lo novamente; uma falha de conexão afeta o ciclo do barramento.</p>
+<p><code>TelemetryIngestor.ingest()</code> atualiza <code>ObservationStore</code> e chama <code>CommandRunner.notify</code>. Em seguida, executa <code>FaultMonitor.evaluate</code>, <code>PositionRecorder.record</code>, publicação de telemetria e avaliação de status, nessa ordem. Falhas no histórico de posições ou na publicação são registradas no log e permitem os efeitos seguintes; falhas no processamento de comandos ou na avaliação de falhas propagam ao poller, que registra o problema e continua a varredura.</p>
+<h3 id="estado-atual-e-frescor">Estado atual e frescor</h3>
+<p>O <strong>frescor</strong> indica se uma leitura é recente o suficiente para representar o estado atual da antena. O prazo padrão é de dez segundos. Por exemplo, uma posição recebida há um minuto continua sendo uma observação histórica, mas já não permite afirmar onde a antena está agora.</p>
+<p>Quando a leitura vence, o sistema preserva seu horário e as evidências de falha, mas deixa de apresentar a telemetria como atual. A passagem do tempo é avaliada mesmo sem novas respostas. A validade usa os instantes de aquisição registrados pelo backend; uma resposta em que o relógio do controlador retrocedeu também é recebida para processamento.</p>
+<p>Comunicação, movimento e falha são avaliados separadamente, como propriedades de <code>AntennaState</code>, para compor o estado exibido: <code>available</code>, <code>busy</code>, <code>unavailable</code> ou <code>fault</code>. Um bloqueio administrativo faz o estado de apresentação (<code>display_status</code>) valer <code>blocked</code>. A <a href="../antennas/#estado-exibido">consulta do estado da antena</a> detalha essa combinação.</p>
+<p>No código, <code>ObservationStore</code> mantém uma observação por antena. <code>read_started_at</code> identifica o início da leitura e permite verificar se ela ocorreu depois de uma escrita; <code>received_at</code> registra seu recebimento. Consultar a API utiliza esse estado em memória, sem provocar uma leitura MODBUS para cada navegador.</p>
+<h3 id="falhas-historico-e-retomada-da-comunicacao">Falhas, histórico e retomada da comunicação</h3>
+<p>Uma falha é acompanhada desde sua detecção até deixar de ser observada. Se reaparecer depois de encerrada, gera um novo episódio. A perda de comunicação é identificada pela idade da última resposta, enquanto os alarmes do controlador vêm da telemetria.</p>
+<p>As posições históricas são gravadas quando há uma mudança significativa em pelo menos um eixo, de 0,1000° por padrão. Quando há evidência suficiente, a amostra é associada ao comando que explica o movimento, inclusive durante um rastreamento. Essa associação pode ficar vazia quando a origem da posição não é conhecida. A consulta <code>GET /antennas/{antenna_id}/positions</code> devolve cada amostra com sua origem (<code>origin</code>): o comando, seu tipo e quem o solicitou; no rastreamento, quem agendou a sessão. A consulta é paginada em blocos de até 500 amostras, e a interface lê todas as páginas do intervalo antes de montar o gráfico. Como só as mudanças são gravadas, a interface também pede <code>GET /antennas/{antenna_id}/positions/latest?before=&lt;início&gt;</code>, a última amostra observada até o início do intervalo, para mostrar a posição mantida desde a borda do período.</p>
+<p>Na implementação, <code>FaultMonitor</code> mantém os episódios em <code>antenna_faults</code>; na partida, recupera esse acompanhamento e encerra episódios antigos de perda de comunicação. <code>AntennaStatusMonitor</code> parte do pressuposto de que toda antena está comunicando; uma antena que não responde até o prazo de frescor, contado desde que o monitor a viu pela primeira vez, abre um novo episódio. <code>PositionRecorder</code> recupera a última amostra do banco no primeiro uso, e <code>attribute_position()</code> relaciona a amostra ao comando em <code>AntennaPositionSample.command_id</code>.</p>
+<p>Quando a comunicação retorna, <code>AntennaStatusMonitor</code> invalida a configuração em cache para que a próxima consulta leia os parâmetros do controlador.</p>
+<h2 id="maquina-de-estados">Máquina de estados</h2>
+<p>Cada episódio tem uma fase ativa, desde a detecção, e uma fase encerrada, quando a falha deixa de ser observada. No registro <code>antenna_faults</code>, o código e o eixo identificam a falha da antena; <code>cleared_at</code> guarda o instante de encerramento e fica vazio enquanto ela está ativa.</p>
+<pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; active: falha detectada
+    active --&gt; cleared: observação deixa de indicar a falha
+    cleared --&gt; [*]</code></pre>
+<p>As falhas do controlador são obtidas da telemetria. A perda de comunicação é detectada pelo frescor das leituras; ao iniciar, o backend encerra registros antigos dessa falha, e uma antena que continua sem responder depois do prazo de frescor abre um novo registro. Se a mesma falha reaparecer depois de encerrada, é criada outra linha de histórico. <code>observed_position</code> e <code>expected_position</code> são dados capturados na abertura quando a falha os fornece, não estados da máquina.</p>
+<h2 id="persistencia-e-ciclo-de-vida">Persistência e ciclo de vida</h2>
+<table>
+<thead>
+<tr>
+<th>Escopo</th>
+<th>Dados ou instâncias</th>
+<th>Atualização e recuperação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Processo</td>
+<td><code>ObservationStore</code></td>
+<td>Última observação por antena; o frescor é recalculado em cada consulta.</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td><code>antenna_faults</code></td>
+<td>Episódios de falhas; cleared_at separa ativo de encerrado.</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td><code>antenna_position_history</code></td>
+<td>Somente mudanças significativas; sem snapshot completo da telemetria.</td>
+</tr>
+<tr>
+<td>Processo</td>
+<td><code>PositionRecorder e AntennaStatusMonitor</code></td>
+<td>Última posição gravada e transições já notificadas.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="diagrama-de-classes">Diagrama de classes</h2>
+<p>As classes separam aquisição, estado atual, avaliação de falhas e histórico de posições. Os métodos abaixo implementam o processamento descrito nas regras operacionais.</p>
+<p>Consulte a <a href="../#como-ler-os-diagramas">legenda dos diagramas</a>. Use <strong>Ampliar diagrama</strong> para ler os membros com rolagem horizontal.</p>
+<div aria-label="Diagrama de classes" class="architecture-diagram" role="region" tabindex="0">
+<pre class="mermaid"><code>classDiagram
+    direction TB
+    class TelemetryPoller {
+        &lt;&lt;worker&gt;&gt;
+        +run(stop) None
+        +scan_once() None
+        +next_interval() float
+    }
+    class TelemetryIngestor {
+        &lt;&lt;service&gt;&gt;
+        +ingest(antenna, observation) None
+    }
+    class ObservationStore {
+        &lt;&lt;service&gt;&gt;
+        +put(observation) None
+        +get(antenna, evaluated_at) AntennaState
+        +get_many(antennas, evaluated_at) list~AntennaState~
+    }
+    class AntennaStatusMonitor {
+        &lt;&lt;service&gt;&gt;
+        +evaluate(antenna, evaluated_at) None
+        +evaluate_freshness(antennas, evaluated_at) None
+    }
+    class FaultMonitor {
+        &lt;&lt;service&gt;&gt;
+        +restore(now) None
+        +evaluate(antenna, observation) None
+    }
+    class PositionRecorder {
+        &lt;&lt;service&gt;&gt;
+        +record(antenna_id, telemetry, observed_at) Optional~AntennaPositionSample~
+    }
+    class PositionHistoryService {
+        &lt;&lt;service&gt;&gt;
+        +list_positions(antenna_id, start, end, offset, limit) list~AntennaPositionSample~
+        +latest_position(antenna_id) Optional~AntennaPositionSample~
+    }
+    class FaultHistoryService {
+        &lt;&lt;service&gt;&gt;
+        +list_faults(antenna_id, offset, limit) tuple
+    }
+    TelemetryPoller ..&gt; TelemetryIngestor
+    TelemetryPoller ..&gt; AntennaStatusMonitor
+    TelemetryIngestor ..&gt; ObservationStore
+    TelemetryIngestor ..&gt; FaultMonitor
+    TelemetryIngestor ..&gt; PositionRecorder
+    TelemetryIngestor ..&gt; AntennaStatusMonitor
+    AntennaStatusMonitor ..&gt; FaultMonitor</code></pre>
+</div>
+<h2 id="classes-e-contratos">Classes e contratos</h2>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Contrato público</th>
+<th>Responsabilidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TelemetryPoller</code></td>
+<td><code>async run(stop: asyncio.Event) -&gt; None</code><br><code>async scan_once() -&gt; None</code><br><code>next_interval() -&gt; float</code></td>
+<td>Varredura serial dos controladores e recuo por falha.</td>
+</tr>
+<tr>
+<td><code>TelemetryIngestor</code></td>
+<td><code>async ingest(antenna: Antenna, observation: Observation) -&gt; None</code></td>
+<td>Ordena a ingestão e chama os efeitos em sequência.</td>
+</tr>
+<tr>
+<td><code>ObservationStore</code></td>
+<td><code>put(observation: Observation) -&gt; None</code><br><code>observation(antenna_id: int) -&gt; Observation \| None</code><br><code>get(antenna: Antenna, *, evaluated_at: datetime \| None=None) -&gt; AntennaState</code><br><code>get_many(antennas: Sequence[Antenna], *, evaluated_at: datetime \| None=None) -&gt; list[AntennaState]</code></td>
+<td>Guarda a última observação e projeta o estado com validade.</td>
+</tr>
+<tr>
+<td><code>AntennaStatusMonitor</code></td>
+<td><code>async evaluate(antenna: Antenna, *, evaluated_at: datetime) -&gt; None</code><br><code>async evaluate_freshness(antennas: Sequence[Antenna], *, evaluated_at: datetime) -&gt; None</code></td>
+<td>Detecta mudanças de comunicação e estado.</td>
+</tr>
+<tr>
+<td><code>FaultMonitor</code></td>
+<td><code>async restore(*, now: datetime) -&gt; None</code><br><code>async evaluate(antenna: Antenna, observation: Observation) -&gt; None</code><br><code>async communication_changed(antenna_id: int, *, communicating: bool, at: datetime) -&gt; None</code></td>
+<td>Abre/encerra episódios de falha e restaura o acompanhamento.</td>
+</tr>
+<tr>
+<td><code>PositionRecorder</code></td>
+<td><code>async record(antenna_id: int, telemetry: Telemetry, *, observed_at: datetime) -&gt; AntennaPositionSample \| None</code></td>
+<td>Persiste amostra quando há mudança significativa.</td>
+</tr>
+<tr>
+<td><code>PositionHistoryService</code></td>
+<td><code>async list_positions(antenna_id: int, start: datetime, end: datetime, *, offset: int=0, limit: int=100) -&gt; list[AntennaPositionSample]</code><br><code>async latest_position(antenna_id: int) -&gt; AntennaPositionSample \| None</code></td>
+<td>Consulta posições por intervalo e a última amostra.</td>
+</tr>
+<tr>
+<td><code>FaultHistoryService</code></td>
+<td><code>async list_faults(antenna_id: int, offset: int, limit: int) -&gt; tuple[list[AntennaFault], int]</code></td>
+<td>Consulta o histórico de falhas.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="funcoes-e-regras">Funções e regras</h2>
+<table>
+<thead>
+<tr>
+<th>Função</th>
+<th>Contrato</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>project_antenna_state</code></td>
+<td><code>project_antenna_state(antenna: Antenna, observation: Observation \| None, *, is_fresh: bool) -&gt; AntennaState</code></td>
+<td>Combina cadastro, observação e frescor em uma projeção de estado.</td>
+</tr>
+<tr>
+<td><code>fault_observations</code></td>
+<td><code>fault_observations(telemetry: Telemetry) -&gt; tuple[FaultObservation, ...]</code></td>
+<td>Interpreta os flags do controlador/eixos como evidências de falha.</td>
+</tr>
+<tr>
+<td><code>fault_transitions</code></td>
+<td><code>fault_transitions(previous: frozenset[FaultObservation], current: frozenset[FaultObservation]) -&gt; tuple[FaultTransition, ...]</code></td>
+<td>Calcula aberturas e encerramentos entre dois conjuntos de falhas.</td>
+</tr>
+<tr>
+<td><code>attribute_position</code></td>
+<td><code>async attribute_position(db: AsyncSession, antenna_id: int, telemetry: Telemetry) -&gt; UUID \| None</code></td>
+<td>Associa a amostra ao <code>follow_trajectory</code> aberto (em modo de seguimento) ou ao último comando enviado entre movimentos manuais e calibração: o movimento, se o alvo informado pelo controlador corresponder ao dele; a calibração, se a posição lida for a calibrada. Uma trajetória encerrada não explica posições posteriores.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="modelos-e-tipos">Modelos e tipos</h2>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Campos e valores</th>
+<th>Papel no componente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Observation</code></td>
+<td><code>antenna_id: int</code><br><code>telemetry: Telemetry</code><br><code>read_started_at: datetime</code><br><code>received_at: datetime</code></td>
+<td>Leitura adquirida com início e recebimento UTC; a ordem e o frescor definem se ela pode confirmar uma operação.</td>
+</tr>
+<tr>
+<td><code>AntennaStatus</code></td>
+<td><code>available</code>, <code>busy</code>, <code>unavailable</code>, <code>fault</code></td>
+<td>Disponibilidade operacional projetada para a API: available, busy, unavailable ou fault.</td>
+</tr>
+<tr>
+<td><code>Telemetry</code></td>
+<td><code>timestamp: datetime</code><br><code>controller: ControllerState</code><br><code>azimuth: AxisState</code><br><code>elevation: AxisState</code><br><code>supply_voltage: SupplyVoltage</code><br><code>firmware_version: int</code></td>
+<td>Leitura física: RTC, controlador, eixos, tensão e firmware.</td>
+</tr>
+<tr>
+<td><code>AxisState</code></td>
+<td><code>position: Decimal</code><br><code>target_position: Decimal</code><br><code>braking_position: Decimal</code><br><code>velocity: Decimal</code><br><code>target_velocity: Decimal</code><br><code>state_machine: int</code><br><code>motor_enabled: bool</code><br><code>moving: bool</code><br><code>direction: Rotation</code><br><code>target_direction: Rotation</code><br><code>accelerating: bool</code><br><code>decelerating: bool</code><br><code>braking_ramp: bool</code><br><code>out_of_sync: bool</code><br><code>driver_alarm: bool</code><br><code>minimum_limit: bool</code><br><code>maximum_limit: bool</code></td>
+<td>Posições, velocidades, máquina de estados e flags de um eixo.</td>
+</tr>
+<tr>
+<td><code>ControllerState</code></td>
+<td><code>mode: ControlMode</code><br><code>trajectory: TrajectoryState</code><br><code>out_of_sync: bool</code><br><code>driver_alarm: bool</code><br><code>limit_switch: bool</code><br><code>storage_error: bool</code><br><code>free_trajectory_points: int</code></td>
+<td>Modo de controle, estado da trajetória, falhas e slots livres.</td>
+</tr>
+<tr>
+<td><code>AntennaState</code></td>
+<td><code>antenna: Antenna</code><br><code>telemetry: Telemetry \| None</code><br><code>active_faults: frozenset[FaultObservation]</code><br><code>last_observed_at: datetime \| None</code><br><code>read_started_at: datetime \| None</code></td>
+<td>Projeção datada do cadastro e da leitura. <code>telemetry</code> só existe enquanto a leitura está dentro do frescor. Propriedades: <code>is_communicating</code> (há telemetria atual), <code>is_stale</code> (houve leitura, mas venceu), <code>is_moving</code> (eixo em movimento ou percurso em execução), <code>is_faulted</code> (há falha ativa, inclusive da última leitura vencida) e <code>status</code>, que combina as quatro: sem comunicação, <code>unavailable</code>; com falha, <code>fault</code>; em movimento, <code>busy</code>; senão, <code>available</code>.</td>
+</tr>
+<tr>
+<td><code>FaultObservation</code></td>
+<td><code>code: FaultCode</code><br><code>axis: Axis \| None</code><br><code>observed_position: Decimal \| None</code><br><code>expected_position: Decimal \| None</code></td>
+<td>Evidência de falha por código/eixo com posições opcionais.</td>
+</tr>
+<tr>
+<td><code>AntennaPositionSample</code></td>
+<td><a href="../../dados/#entidade-antenna_position_history">Dicionário de <code>antenna_position_history</code></a></td>
+<td>Amostra histórica persistida; source é derivado das FKs.</td>
+</tr>
+<tr>
+<td><code>DisplayStatus</code></td>
+<td><code>AntennaStatus \| Literal["blocked"]</code></td>
+<td>O bloqueio administrativo altera a apresentação sem substituir as dimensões física e de comunicação.</td>
+</tr>
+<tr>
+<td>## Organização do código</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app/antennas/telemetry/poller.py</code></td>
+<td><code>TelemetryPoller</code></td>
+</tr>
+<tr>
+<td><code>app/antennas/telemetry/ingestion.py</code></td>
+<td><code>TelemetryIngestor</code></td>
+</tr>
+<tr>
+<td><code>app/antennas/telemetry/observations.py</code></td>
+<td><code>ObservationStore</code>, <code>project_antenna_state</code>, <code>AntennaStatus</code>, <code>AntennaState</code></td>
+</tr>
+<tr>
+<td><code>app/antennas/telemetry/status.py</code></td>
+<td><code>AntennaStatusMonitor</code></td>
+</tr>
+<tr>
+<td><code>app/antennas/faults/service.py</code></td>
+<td><code>FaultMonitor</code>, <code>FaultHistoryService</code></td>
+</tr>
+<tr>
+<td><code>app/antennas/history/service.py</code></td>
+<td><code>PositionRecorder</code>, <code>PositionHistoryService</code></td>
+</tr>
+<tr>
+<td><code>app/antennas/faults/domain.py</code></td>
+<td><code>fault_observations</code>, <code>fault_transitions</code>, <code>FaultObservation</code></td>
+</tr>
+<tr>
+<td><code>app/antennas/history/attribution.py</code></td>
+<td><code>attribute_position</code></td>
+</tr>
+<tr>
+<td><code>app/antennas/domain.py</code></td>
+<td><code>Observation</code>, <code>Telemetry</code>, <code>AxisState</code>, <code>ControllerState</code></td>
+</tr>
+<tr>
+<td><code>app/antennas/history/models.py</code></td>
+<td><code>AntennaPositionSample</code></td>
+</tr>
+<tr>
+<td><code>app/antennas/history/router.py</code></td>
+<td>Rotas HTTP, autorização, contratos de resposta e códigos de erro.</td>
+</tr>
+<tr>
+<td><code>app/antennas/faults/router.py</code></td>
+<td>Rotas HTTP, autorização, contratos de resposta e códigos de erro.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../realtime/">Tempo real</a> e <a href="../../dados/">banco de dados</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.instant", "navigation.indexes", "navigation.top"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../../javascripts/tablesort.js"></script>
+      
+        <script src="../../../javascripts/mermaid.js"></script>
+      
+        <script src="../../../javascripts/diagrams.js"></script>
+      
+    
+  </body>
+</html>

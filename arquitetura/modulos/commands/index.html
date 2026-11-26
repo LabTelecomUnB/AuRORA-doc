@@ -1,0 +1,2929 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://labtelecomunb.github.io/AuRORA-doc/arquitetura/modulos/commands/">
+      
+      
+        <link rel="prev" href="../antennas/">
+      
+      
+        <link rel="next" href="../configuration/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Comandos e coordenação - AuRORA</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#comandos-e-execucao" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../../.." title="AuRORA" class="md-header__button md-logo" aria-label="AuRORA" data-md-component="logo">
+      <img src="../../../assets/images/favicon.png" alt="Logo" />
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AuRORA
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Comandos e coordenação
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal"  aria-label="Modo Claro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo Claro" for="__palette_1" hidden>
+        <?xml version="1.0" ?><!DOCTYPE svg  PUBLIC '-//W3C//DTD SVG 1.1//EN'  'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'><svg enable-background="new 0 0 32 32" version="1.1" viewBox="0 0 32 32" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="Layer_2"/><g id="Layer_3"/><g id="Layer_4"/><g id="Layer_5"/><g id="Layer_6"/><g id="Layer_7"/><g id="Layer_8"/><g id="Layer_9"/><g id="Layer_10"/><g id="Layer_11"/><g id="Layer_12"/><g id="Layer_13"/><g id="Layer_14"/><g id="Layer_15"/><g id="Layer_16"/><g id="Layer_17"/><g id="Layer_18"><g><g><path d="M14.9,10.5c-0.8,0.8-1.3,1.7-1.6,2.6c-0.1,0.3-0.4,0.6-0.7,0.7c-0.1,0-0.2,0-0.2,0     c-0.3,0-0.5-0.1-0.7-0.3C10.7,12.5,9.4,12,8,12c-1,0-2,0.3-2.8,0.8C5,13,4.7,13.1,4.5,13c-0.3-0.1-0.5-0.2-0.6-0.5     c-0.4-0.7-0.8-1.5-1-2.3C2,6.5,3.8,2.8,7.3,1.1C7.6,0.9,8,1,8.3,1.2c0.3,0.2,0.5,0.6,0.4,0.9c-0.1,0.7,0,1.4,0.1,2     c0.6,2.6,2.8,4.5,5.5,4.7c0.4,0,0.7,0.3,0.9,0.7C15.2,9.8,15.1,10.3,14.9,10.5z" fill="#FFC10A"/></g></g><g><path d="M31,15c0,5-4.5,9-10,9H8c-3.9,0-7-3.1-7-7c0-2.3,1.2-4.5,3.1-5.8c2.3-1.6,5.5-1.5,7.8,0    c0.4-0.7,0.9-1.4,1.5-2.1C15.3,7.1,18.1,6,21,6C26.5,6,31,10,31,15z" fill="#607C8B"/></g></g><g id="Layer_19"/><g id="Layer_20"/><g id="Layer_21"/><g id="Layer_22"/><g id="Layer_23"/><g id="Layer_24"/><g id="Layer_25"/><g id="Wearher"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="teal"  aria-label="Modo Escuro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo Escuro" for="__palette_0" hidden>
+        <?xml version="1.0" ?><svg data-name="Layer 1" id="Layer_1" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><style>.cls-1{fill:#efcc00;}.cls-2{fill:none;stroke:#efcc00;stroke-linecap:round;stroke-miterlimit:10;stroke-width:3px;}</style></defs><title/><circle class="cls-1" cx="32" cy="32" r="17"/><line class="cls-2" x1="32" x2="32" y1="5" y2="11"/><line class="cls-2" x1="32" x2="32" y1="53" y2="59"/><line class="cls-2" x1="59" x2="53" y1="32" y2="32"/><line class="cls-2" x1="11" x2="5" y1="32" y2="32"/><line class="cls-2" x1="51.09" x2="46.85" y1="12.91" y2="17.15"/><line class="cls-2" x1="17.15" x2="12.91" y1="46.85" y2="51.09"/><line class="cls-2" x1="51.09" x2="46.85" y1="51.09" y2="46.85"/><line class="cls-2" x1="17.15" x2="12.91" y1="17.15" y2="12.91"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/LabTelecomUnB/AuRORA-doc" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AuRORA-doc
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Início
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../guias/documentacao/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guias de Contribuição
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../requisitos/perfil_do_usuario/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Requisitos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Arquitetura
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../id_visual/logo/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Identidade Visual
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../guilhermo/doc_hardware/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Hardware
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../manual/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Manual do usuário
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="AuRORA" class="md-nav__button md-logo" aria-label="AuRORA" data-md-component="logo">
+      <img src="../../../assets/images/favicon.png" alt="Logo" />
+    </a>
+    AuRORA
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/LabTelecomUnB/AuRORA-doc" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AuRORA-doc
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guias de Contribuição
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guias de Contribuição
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guias/documentacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requisitos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Requisitos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../requisitos/perfil_do_usuario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Perfil dos usuários
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../requisitos/entrevistas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrevistas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../requisitos/introspeccao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introspecção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../requisitos/requisitos_elicitados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requisitos elicitados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../requisitos/priorizacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Priorização
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../requisitos/historias_de_usuario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Histórias de usuário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitetura
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Arquitetura
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../frontend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Banco de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fluxos-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fluxos de operação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Módulos do backend
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Módulos do backend
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../auth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autenticação e sessões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usuários e perfis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_6_4" id="__nav_4_6_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Antenas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_6_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Antenas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../antennas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cadastro e bloqueio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandos e coordenação
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandos e coordenação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#funcionamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funcionamento
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#confirmacao-por-leitura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confirmação por leitura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seguir-trajetoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seguir trajetória
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#maquina-de-estados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Máquina de estados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reinicio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reinício
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persistencia-e-ciclo-de-vida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persistência e ciclo de vida
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrama-de-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrama de classes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#classes-e-contratos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Classes e contratos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#funcoes-e-regras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funções e regras
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#passos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#organizacao-do-codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organização do código
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuração do controlador
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../telemetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Telemetria, falhas e posições
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../realtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notificações e SSE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware e barramento MODBUS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../satellites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Satélites e dados orbitais
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rastreamento e passagens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weather/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meteorologia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Auditoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identidade Visual
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Identidade Visual
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../id_visual/logo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../id_visual/cores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../id_visual/tipografia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fontes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../id_visual/icons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ícones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../id_visual/grid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guilhermo/doc_hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../manual/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual do usuário
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Manual do usuário
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/acesso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acesso e sessão
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/antenas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoramento das antenas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/controle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Controle manual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/satelites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Satélites e previsão de passagens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/rastreamentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rastreamentos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/historico-diagnostico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Histórico e diagnóstico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/administracao-antenas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administração de antenas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/configuracao-controlador/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuração e manutenção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/administracao-catalogo-usuarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catálogo e usuários
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/auditoria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Auditoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/problemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solução de problemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/glossario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#funcionamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funcionamento
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#confirmacao-por-leitura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confirmação por leitura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seguir-trajetoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seguir trajetória
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#maquina-de-estados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Máquina de estados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reinicio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reinício
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persistencia-e-ciclo-de-vida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persistência e ciclo de vida
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrama-de-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrama de classes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#classes-e-contratos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Classes e contratos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#funcoes-e-regras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funções e regras
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#passos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#organizacao-do-codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organização do código
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="comandos-e-execucao">Comandos e execução</h1>
+<p>Um comando representa um pedido para alterar o estado da antena, como mover os eixos, calibrar a posição ou ajustar o relógio. O backend registra o pedido, verifica quando ele pode ser executado e acompanha a resposta do equipamento até determinar o resultado.</p>
+<p>O recebimento do pedido, o envio ao controlador e a conclusão do movimento são etapas diferentes. Por exemplo, o controlador pode aceitar uma posição de destino enquanto os motores ainda estão em movimento. A telemetria permite acompanhar essa execução.</p>
+<p><strong>Localização:</strong> <code>app/antennas/commands/</code>.</p>
+<h2 id="funcionamento">Funcionamento</h2>
+<p>Cada antena tem um executor que analisa o comando aberto e a leitura mais recente do controlador. Ele decide se deve aguardar, enviar uma operação ou encerrar o comando. As escritas de todas as antenas passam pela fila compartilhada do barramento.</p>
+<ul>
+<li><strong>Exclusividade:</strong> uma antena executa um comando comum por vez. A parada, chamada de STOP, possui um registro separado para poder interromper uma operação em curso.</li>
+<li><strong>Prioridade de parada:</strong> um STOP cancela pedidos pendentes e é atendido no próximo passo, depois de terminar o lote de escritas já iniciado. Uma falha do sistema preserva a parada admitida.</li>
+<li><strong>Acompanhamento:</strong> novas leituras e novos pedidos acordam o executor; prazos também são reavaliados periodicamente.</li>
+<li><strong>Tratamento da incerteza:</strong> uma escrita sem resposta pode ter chegado ao controlador. Movimentos não são reenviados automaticamente; a parada é reenviada até que o estado esperado seja confirmado.</li>
+</ul>
+<p>A identificação de um pedido também permite tratar repetições do cliente. A <strong>idempotência</strong> garante que repetir um pedido compatível com a mesma chave recupere o comando já criado. Isso evita criar outro movimento por causa de uma repetição da chamada HTTP. A chave é enviada em <code>Idempotency-Key</code> e vale para a antena e o solicitante. Reutilizá-la com outro pedido gera erro <code>422</code>. A escrita de configuração não usa a chave, porque repeti-la grava os mesmos valores. Um novo comando retorna <code>202</code> com seu identificador e o cabeçalho <code>Location</code>; uma repetição compatível retorna <code>200</code> com o comando existente. As <a href="#funcoes-e-regras">funções e regras</a> indicam os componentes responsáveis pelas verificações.</p>
+<p>Na admissão, o alvo é validado antes do lock do cadastro; idempotência, estado e exclusividade são revalidados sob o lock antes da gravação. O ajuste de relógio (<code>set_clock</code>) dispensa a leitura do estado físico, mas segue essa coordenação.</p>
+<p>No código, <code>CommandService</code> recebe e registra os pedidos; <code>CommandRunner</code> mantém o laço por antena; <code>CommandHandler</code> executa cada passo. O rastreamento usa esse mesmo caminho por meio de <code>follow_trajectory</code>. Os índices do banco protegem a exclusividade e a chave de idempotência mesmo com pedidos concorrentes.</p>
+<h2 id="confirmacao-por-leitura">Confirmação por leitura</h2>
+<p>Uma leitura usada para confirmar uma operação precisa refletir o estado posterior ao envio. Uma leitura antiga pode mostrar os motores parados porque foi feita antes de o movimento começar; usá-la para encerrar o comando produziria um resultado incorreto.</p>
+<p>O backend registra os limites da tentativa de escrita e aguarda uma leitura iniciada depois de ela terminar. Mesmo quando não há resposta à escrita, essa leitura pode revelar que o controlador recebeu e executou o pedido.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sent_at</code></td>
+<td>Gravado antes do envio, permite identificar uma operação que pode ter alcançado o equipamento caso o backend seja interrompido.</td>
+</tr>
+<tr>
+<td><code>written_at</code></td>
+<td>Gravado ao terminar a tentativa, marca a referência a partir da qual uma nova leitura pode confirmar o resultado.</td>
+</tr>
+</tbody>
+</table>
+<p>O executor não decide outro passo enquanto a escrita está em curso. Leituras iniciadas na espera do barramento ou durante o envio de um lote ficam anteriores a <code>written_at</code>; o prazo original de confirmação continua valendo. Um STOP admitido durante o envio aguarda esse lote terminar.</p>
+<p>A evidência de conclusão depende da operação:</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Confirmado quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Movimento</td>
+<td>Os eixos estão parados no alvo, dentro de <code>MOTION_POSITION_TOLERANCE_DEGREES</code>, e a antena não está em falha. O prazo de movimento e a falta de avanço são avaliados por <code>MOTION_STALL_SECONDS</code> e pelas regras de interrupção.</td>
+</tr>
+<tr>
+<td>Habilitar, desabilitar ou resetar motores</td>
+<td>A leitura mostra a habilitação esperada; no reset, o alarme de driver também precisa estar desativado.</td>
+</tr>
+<tr>
+<td>Calibração</td>
+<td>A posição lida corresponde à posição informada.</td>
+</tr>
+<tr>
+<td>Relógio</td>
+<td>O relógio do controlador corresponde ao instante enviado mais o tempo decorrido, dentro do desvio permitido. Sem instante solicitado, envia o valor de <code>sent_at</code>.</td>
+</tr>
+<tr>
+<td>Configuração</td>
+<td>Uma releitura direta dos parâmetros corresponde aos valores escritos. Endereço e baud rate, aplicados após reinício, ficam fora da comparação.</td>
+</tr>
+<tr>
+<td>Reset do controlador ou restauração de fábrica</td>
+<td>A resposta da escrita MODBUS determina o resultado.</td>
+</tr>
+<tr>
+<td>STOP</td>
+<td>Os eixos estão parados, os motores desabilitados e a lista de percurso vazia. Sem confirmação, a parada é reenviada a cada <code>STOP_RESEND_SECONDS</code> (cinco segundos por padrão), sem prazo: só a parada confirmada a encerra.</td>
+</tr>
+</tbody>
+</table>
+<p>Movimento sem confirmação no prazo (<code>motion_timeout</code>), sem avanço (<code>position_stalled</code>) ou com a antena em falha (<code>antenna_faulted</code>) solicita interrupção por <code>Abort</code>. A falha vem antes da verificação do alvo: com um alarme ALM, a posição contada pelo controlador deixa de corresponder à real, e chegar ao alvo não confirma o movimento. Um comando que não move a antena termina com <code>failed</code> e <code>not_confirmed</code> quando seu prazo vence. Erros que garantem que nada foi enviado, como barramento encerrado ou valor incompatível com o protocolo, encerram o comando como falha imediatamente. A <a href="#maquina-de-estados">máquina de estados</a> mostra como a interrupção aguarda a confirmação do STOP.</p>
+<h2 id="seguir-trajetoria">Seguir trajetória</h2>
+<p>Uma trajetória contém pontos de apontamento associados a instantes futuros. Como o controlador tem espaço limitado, o backend carrega um lote inicial e envia novos pontos à medida que há vagas na lista. A telemetria informa o espaço disponível e o progresso do percurso.</p>
+<div class="highlight"><pre><span></span><code>Preparação: habilitar motores → limpar lista → ir ao primeiro ponto
+            → aguardar espaço para o lote inicial → carregar pontos e iniciar
+Execução:   enviar mais pontos quando houver espaço
+Conclusão:  todos os pontos enviados e lista do controlador vazia
+</code></pre></div>
+<p>O comando que acompanha essa sequência é <code>follow_trajectory</code>. Seus parâmetros guardam os pontos, <code>points_sent</code> registra quantos foram enviados e <code>started_at</code> indica o início do percurso no controlador.</p>
+<p>Se a antena não puder começar até o instante do primeiro ponto (<code>preparation_timeout</code>), o comando falha se nada tiver sido enviado; caso contrário, solicita interrupção. Durante a preparação, uma antena em falha aguarda sem rearmar os motores. Um erro em qualquer escrita da sequência, na preparação ou na execução, solicita interrupção com <code>trajectory_write_failed</code>.</p>
+<p>Depois do início, uma falha da antena ou do percurso, a falta de pontos antes do fim ou o vencimento da janela, <code>TRACKING_END_TIMEOUT_SECONDS</code> após o último ponto (dois minutos por padrão), solicita STOP. Os motivos registrados são <code>antenna_faulted</code>, <code>trajectory_failed</code>, <code>trajectory_underrun</code> e <code>tracking_timeout</code>. O <a href="../tracking/">módulo de rastreamento</a> explica o cálculo e o agendamento que originam esse comando.</p>
+<h2 id="maquina-de-estados">Máquina de estados</h2>
+<pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; pending: pedido admitido
+    pending --&gt; running: primeira escrita
+    pending --&gt; cancelled: STOP (superseded) ou bloqueio (antenna_blocked) antes da escrita
+    pending --&gt; failed: recusado antes da primeira escrita, preparação vencida sem envio ou reinício
+
+    running --&gt; succeeded: leitura confirma o resultado
+    running --&gt; failed: sem confirmação no prazo ou erro sem envio
+    running --&gt; aborting: Abort (grava end_reason e cria STOP)
+    running --&gt; cancelled: STOP confirmado (stopped)
+    aborting --&gt; failed: STOP confirmado
+
+    succeeded --&gt; [*]
+    failed --&gt; [*]
+    cancelled --&gt; [*]</code></pre>
+<p>Quando uma falha exige interromper um movimento, o comando passa a <code>aborting</code> e preserva o motivo em <code>end_reason</code>. O sistema então cria um STOP e aguarda sua confirmação para encerrar o comando. Até essa confirmação, a antena continua ocupada. O <a href="../../fluxos-comandos/">fluxo de comandos</a> mostra a sequência entre os componentes.</p>
+<h2 id="reinicio">Reinício</h2>
+<p>Após uma interrupção do backend, o controlador pode ter continuado um movimento. A recuperação avalia os comandos abertos antes de iniciar os executores, preservando a parada como forma de encerrar operações que podem estar em andamento.</p>
+<p>Na implementação, <code>recover_commands</code> encerra pedidos ainda <code>pending</code> e escritas de configuração em curso como <code>failed</code>, com motivo <code>backend_restart</code>. Comandos que movem a antena recebem esse motivo e um STOP; os demais seguem para confirmação pela leitura. Um STOP aberto continua sendo reenviado.</p>
+<p>No encerramento ordenado, <code>stop_on_shutdown</code> registra um STOP para cada antena com comando que move e, antes de o barramento fechar, envia frenagem e limpeza da trajetória às antenas com comunicação. Assim o controlador não segue o percurso carregado enquanto o backend está fora do ar.</p>
+<h2 id="persistencia-e-ciclo-de-vida">Persistência e ciclo de vida</h2>
+<table>
+<thead>
+<tr>
+<th>Escopo</th>
+<th>Dados ou instâncias</th>
+<th>Atualização e recuperação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PostgreSQL</td>
+<td><code>antenna_commands</code></td>
+<td>Intenções, alvos congelados, idempotência, progresso e resultado.</td>
+</tr>
+<tr>
+<td>Processo</td>
+<td><code>CommandRunner</code></td>
+<td>Um evento de despertar por antena.</td>
+</tr>
+<tr>
+<td>Processo</td>
+<td><code>CommandHandler</code></td>
+<td>Última posição por eixo para o detector de travamento.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="diagrama-de-classes">Diagrama de classes</h2>
+<p>Os serviços e executores abaixo implementam o recebimento, a decisão do próximo passo e o acompanhamento descritos nesta página.</p>
+<p>Consulte a <a href="../#como-ler-os-diagramas">legenda dos diagramas</a>. Use <strong>Ampliar diagrama</strong> para ler os membros com rolagem horizontal.</p>
+<div aria-label="Diagrama de classes" class="architecture-diagram" role="region" tabindex="0">
+<pre class="mermaid"><code>classDiagram
+    direction TB
+    class CommandService {
+        &lt;&lt;service&gt;&gt;
+        +submit(antenna_id, request, requested_by, idempotency_key, audit_event) tuple
+        +stop(antenna_id, mode, requested_by, idempotency_key) tuple
+        +announce(antenna) None
+    }
+    class CommandRunner {
+        &lt;&lt;worker&gt;&gt;
+        +notify(antenna_id) None
+        +run(stop) None
+    }
+    class CommandHandler {
+        &lt;&lt;service&gt;&gt;
+        +advance(antenna_id) bool
+    }
+    class CommandValidator {
+        &lt;&lt;service&gt;&gt;
+        +target(antenna, request) Target
+    }
+    class CommandRepository {
+        &lt;&lt;repository&gt;&gt;
+        +add(command) AntennaCommand
+        +list_open(antenna_id, lock) list~AntennaCommand~
+    }
+    class AntennaCommand {
+        &lt;&lt;SQLAlchemy&gt;&gt;
+        +send(at, deadline_at) None
+        +finish(status, at, reason) None
+        +abort(reason) None
+    }
+    CommandService ..&gt; CommandRepository
+    CommandService ..&gt; CommandValidator
+    CommandRunner ..&gt; CommandHandler
+    CommandHandler ..&gt; CommandRepository
+    CommandRepository --&gt; AntennaCommand</code></pre>
+</div>
+<h2 id="classes-e-contratos">Classes e contratos</h2>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Contrato público</th>
+<th>Responsabilidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CommandService</code></td>
+<td><code>async submit(antenna_id: int, request: CommandRequest, requested_by: User \| None, idempotency_key: str \| None=None, *, audit_event: AuditEvent \| None=None) -&gt; tuple[AntennaCommand, bool]</code><br><code>async submit_locked(antenna: Antenna, request: CommandRequest, requested_by: User \| None, *, target: Target \| None=None, idempotency_key: str \| None=None, audit_event: AuditEvent \| None=None) -&gt; AntennaCommand</code><br><code>async stop(antenna_id: int, *, mode: StopMode, requested_by: User \| None, idempotency_key: str \| None=None) -&gt; tuple[AntennaCommand, bool]</code><br><code>async get_command(...)</code>, <code>list_commands(...)</code>, <code>last_movement(...)</code>, <code>last_calibration(...)</code><br><code>announce(antenna: Antenna) -&gt; None</code></td>
+<td>Admissão, idempotência, STOP e consultas. <code>submit_locked</code> serve a quem já segura o lock da antena, como o scheduler do tracking; o chamador confirma a transação e anuncia a mudança.</td>
+</tr>
+<tr>
+<td><code>CommandRunner</code></td>
+<td><code>notify(antenna_id: int) -&gt; None</code><br><code>async run(stop: asyncio.Event) -&gt; None</code></td>
+<td>Um laço por antena. Acorda por notificação (nova leitura, novo comando) ou a cada <code>RECHECK_SECONDS</code> (um segundo).</td>
+</tr>
+<tr>
+<td><code>CommandHandler</code></td>
+<td><code>async advance(antenna_id: int) -&gt; bool</code></td>
+<td>Um passo: trava a antena e os comandos abertos, decide, grava e escreve. Devolve se deve rodar de novo já, sem esperar leitura.</td>
+</tr>
+<tr>
+<td><code>CommandValidator</code></td>
+<td><code>async target(antenna: Antenna, request: Motion) -&gt; Target</code></td>
+<td>Calcula o alvo absoluto e verifica limites e motores.</td>
+</tr>
+<tr>
+<td><code>CommandRepository</code></td>
+<td><code>list_open(antenna_id: int \| None=None, *, lock: bool=False)</code> e consultas</td>
+<td>Consultas, travas e chaves de idempotência.</td>
+</tr>
+<tr>
+<td><code>AntennaCommand</code></td>
+<td><code>send</code>, <code>finish</code>, <code>abort</code>, <code>end_by_stop</code></td>
+<td>Ciclo de vida, progresso da trajetória, prazos e resultado.</td>
+</tr>
+</tbody>
+</table>
+<p>Em <code>AntennaCommand</code>, a propriedade <code>is_open</code> indica se o comando ainda não foi encerrado, e <code>moves_the_antenna</code> identifica os tipos que movimentam a antena. Os campos persistidos estão no <a href="../../dados/#entidade-antenna_commands">dicionário de comandos</a>.</p>
+<h2 id="funcoes-e-regras">Funções e regras</h2>
+<table>
+<thead>
+<tr>
+<th>Função</th>
+<th>Arquivo</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>admission_refusal(state, kind)</code></td>
+<td><code>policies.py</code></td>
+<td>Regras de estado por tipo de comando: bloqueio, comunicação, falha, movimento. Devolve o motivo da recusa, usado também pelo executor antes da primeira escrita.</td>
+</tr>
+<tr>
+<td><code>check_admission(state, kind)</code></td>
+<td><code>policies.py</code></td>
+<td>Converte a recusa de <code>admission_refusal</code> no erro da API.</td>
+</tr>
+<tr>
+<td><code>confirmed(command, state, *, tolerance)</code></td>
+<td><code>policies.py</code></td>
+<td>Diz se uma leitura iniciada depois de <code>written_at</code> confirma o comando.</td>
+</tr>
+<tr>
+<td><code>at_rest(telemetry)</code></td>
+<td><code>policies.py</code></td>
+<td>Confirmação do STOP: parado, motores desabilitados, lista vazia.</td>
+</tr>
+<tr>
+<td><code>failure_reason(error)</code>, <code>may_have_been_sent(error)</code></td>
+<td><code>policies.py</code></td>
+<td>Classificam a falha do barramento.</td>
+</tr>
+<tr>
+<td><code>confirmation_deadline(...)</code></td>
+<td><code>policies.py</code></td>
+<td>Prazo: percurso mais folga para movimento; folga fixa para os demais.</td>
+</tr>
+<tr>
+<td><code>next_step</code>, <code>stop_step</code>, <code>trajectory_step</code></td>
+<td><code>steps.py</code></td>
+<td>Decidem o próximo passo: <code>Wait</code>, <code>Send</code>, <code>Finish</code> ou <code>Abort</code>.</td>
+</tr>
+<tr>
+<td><code>required_slots(...)</code></td>
+<td><code>steps.py</code></td>
+<td>Pontos que precisam caber na lista antes de iniciar a trajetória.</td>
+</tr>
+<tr>
+<td><code>request_stop(db, audit, antenna_id, ...)</code></td>
+<td><code>service.py</code></td>
+<td>Único caminho que cria um STOP; cancela a fila e substitui o STOP aberto.</td>
+</tr>
+<tr>
+<td><code>execute_command(gateway, slave_id, command)</code></td>
+<td><code>handler.py</code></td>
+<td>Traduz o pedido tipado nas chamadas do gateway.</td>
+</tr>
+<tr>
+<td><code>recover_commands(session_factory)</code></td>
+<td><code>recovery.py</code></td>
+<td>Reinício: nada é retomado.</td>
+</tr>
+<tr>
+<td><code>stop_on_shutdown(session_factory, gateway, state)</code></td>
+<td><code>recovery.py</code></td>
+<td>Encerramento: STOP registrado e frenagem imediata do que pode estar em movimento.</td>
+</tr>
+<tr>
+<td><code>last_calibration(db, antenna_id)</code></td>
+<td><code>calibration.py</code></td>
+<td>Última calibração e necessidade de refazê-la após alarme.</td>
+</tr>
+<tr>
+<td><code>needs_calibration(session_factory, antenna_id)</code></td>
+<td><code>calibration.py</code></td>
+<td>Necessidade de calibração, consultada pelas verificações do rastreamento.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="passos">Passos</h2>
+<p>As decisões do executor são representadas pelos valores abaixo. Eles correspondem a aguardar, enviar, concluir ou interromper uma operação.</p>
+<table>
+<thead>
+<tr>
+<th>Passo</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Wait</code></td>
+<td>Aguarda nova leitura, novo pedido ou reavaliação de prazo, sem escrever no equipamento.</td>
+</tr>
+<tr>
+<td><code>Send</code></td>
+<td>Registra e envia a próxima escrita, conforme as <a href="#confirmacao-por-leitura">regras de confirmação</a>.</td>
+</tr>
+<tr>
+<td><code>Finish</code></td>
+<td>Encerra o comando com o estado e o motivo. Encerrar o STOP encerra o comando que movia a antena.</td>
+</tr>
+<tr>
+<td><code>Abort</code></td>
+<td>Passa um comando que move a antena a <code>aborting</code>, com o motivo em <code>end_reason</code>, e cria um STOP do sistema.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="organizacao-do-codigo">Organização do código</h2>
+<table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app/antennas/commands/service.py</code></td>
+<td><code>CommandService</code>, <code>request_stop</code></td>
+</tr>
+<tr>
+<td><code>app/antennas/commands/runner.py</code></td>
+<td><code>CommandRunner</code></td>
+</tr>
+<tr>
+<td><code>app/antennas/commands/handler.py</code></td>
+<td><code>CommandHandler</code>, <code>execute_command</code></td>
+</tr>
+<tr>
+<td><code>app/antennas/commands/steps.py</code></td>
+<td><code>Step</code>, <code>ExecutionLimits</code>, <code>next_step</code>, <code>stop_step</code>, <code>trajectory_step</code>, <code>required_slots</code></td>
+</tr>
+<tr>
+<td><code>app/antennas/commands/policies.py</code></td>
+<td><code>admission_refusal</code>, <code>check_admission</code>, <code>confirmed</code>, <code>at_rest</code>, <code>failure_reason</code>, <code>may_have_been_sent</code>, <code>confirmation_deadline</code></td>
+</tr>
+<tr>
+<td><code>app/antennas/commands/validator.py</code></td>
+<td><code>CommandValidator</code></td>
+</tr>
+<tr>
+<td><code>app/antennas/commands/repository.py</code></td>
+<td><code>CommandRepository</code></td>
+</tr>
+<tr>
+<td><code>app/antennas/commands/models.py</code></td>
+<td><code>AntennaCommand</code>, <code>CommandType</code>, <code>CommandStatus</code>, <code>CommandEndReason</code></td>
+</tr>
+<tr>
+<td><code>app/antennas/commands/parameters.py</code></td>
+<td>Pedidos tipados, incluindo <code>FollowTrajectory</code></td>
+</tr>
+<tr>
+<td><code>app/antennas/commands/recovery.py</code></td>
+<td><code>recover_commands</code>, <code>stop_on_shutdown</code></td>
+</tr>
+<tr>
+<td><code>app/antennas/commands/calibration.py</code></td>
+<td><code>last_calibration</code>, <code>needs_calibration</code></td>
+</tr>
+<tr>
+<td><code>app/antennas/commands/router.py</code></td>
+<td>Rotas HTTP, autorização, contratos de resposta e códigos de erro.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../../fluxos-comandos/">Fluxos de operação</a> e <a href="../hardware/">hardware e barramento MODBUS</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.instant", "navigation.indexes", "navigation.top"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../../javascripts/tablesort.js"></script>
+      
+        <script src="../../../javascripts/mermaid.js"></script>
+      
+        <script src="../../../javascripts/diagrams.js"></script>
+      
+    
+  </body>
+</html>

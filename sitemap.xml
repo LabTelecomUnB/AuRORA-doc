@@ -2,66 +2,182 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://labtelecomunb.github.io/AuRORA-doc/</loc>
-         <lastmod>2026-03-30</lastmod>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/arquitetura/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/arquitetura/backend/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/arquitetura/dados/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/arquitetura/fluxos-comandos/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/arquitetura/frontend/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/arquitetura/modulos/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/arquitetura/modulos/antennas/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/arquitetura/modulos/audit/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/arquitetura/modulos/auth/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/arquitetura/modulos/commands/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/arquitetura/modulos/configuration/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/arquitetura/modulos/hardware/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/arquitetura/modulos/realtime/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/arquitetura/modulos/satellites/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/arquitetura/modulos/telemetry/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/arquitetura/modulos/tracking/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/arquitetura/modulos/users/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/arquitetura/modulos/weather/</loc>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://labtelecomunb.github.io/AuRORA-doc/guias/documentacao/</loc>
-         <lastmod>2026-03-30</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://labtelecomunb.github.io/AuRORA-doc/guilhermo/doc_hardware/</loc>
-         <lastmod>2026-03-30</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://labtelecomunb.github.io/AuRORA-doc/id_visual/cores/</loc>
-         <lastmod>2026-03-30</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://labtelecomunb.github.io/AuRORA-doc/id_visual/grid/</loc>
-         <lastmod>2026-03-30</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://labtelecomunb.github.io/AuRORA-doc/id_visual/icons/</loc>
-         <lastmod>2026-03-30</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://labtelecomunb.github.io/AuRORA-doc/id_visual/logo/</loc>
-         <lastmod>2026-03-30</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://labtelecomunb.github.io/AuRORA-doc/id_visual/tipografia/</loc>
-         <lastmod>2026-03-30</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
-         <loc>https://labtelecomunb.github.io/AuRORA-doc/javascripts/satFollower%281%29/</loc>
-         <lastmod>2026-03-30</lastmod>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/manual/</loc>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
-         <loc>https://labtelecomunb.github.io/AuRORA-doc/requisitos/backlog/</loc>
-         <lastmod>2026-03-30</lastmod>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/manual/acesso/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/manual/administracao-antenas/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/manual/administracao-catalogo-usuarios/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/manual/antenas/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/manual/auditoria/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/manual/configuracao-controlador/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/manual/controle/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/manual/glossario/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/manual/historico-diagnostico/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/manual/problemas/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/manual/rastreamentos/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://labtelecomunb.github.io/AuRORA-doc/manual/satelites/</loc>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://labtelecomunb.github.io/AuRORA-doc/requisitos/entrevistas/</loc>
-         <lastmod>2026-03-30</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://labtelecomunb.github.io/AuRORA-doc/requisitos/historias_de_usuario/</loc>
-         <lastmod>2026-03-30</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://labtelecomunb.github.io/AuRORA-doc/requisitos/introspeccao/</loc>
-         <lastmod>2026-03-30</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://labtelecomunb.github.io/AuRORA-doc/requisitos/perfil_do_usuario/</loc>
-         <lastmod>2026-03-30</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://labtelecomunb.github.io/AuRORA-doc/requisitos/priorizacao/</loc>
-         <lastmod>2026-03-30</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://labtelecomunb.github.io/AuRORA-doc/requisitos/requisitos_elicitados/</loc>
-         <lastmod>2026-03-30</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
 </urlset>

@@ -1,0 +1,3731 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://labtelecomunb.github.io/AuRORA-doc/arquitetura/dados/">
+      
+      
+        <link rel="prev" href="../frontend/">
+      
+      
+        <link rel="next" href="../fluxos-comandos/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Banco de dados - AuRORA</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#banco-de-dados" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="AuRORA" class="md-header__button md-logo" aria-label="AuRORA" data-md-component="logo">
+      <img src="../../assets/images/favicon.png" alt="Logo" />
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AuRORA
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Banco de dados
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal"  aria-label="Modo Claro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo Claro" for="__palette_1" hidden>
+        <?xml version="1.0" ?><!DOCTYPE svg  PUBLIC '-//W3C//DTD SVG 1.1//EN'  'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'><svg enable-background="new 0 0 32 32" version="1.1" viewBox="0 0 32 32" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="Layer_2"/><g id="Layer_3"/><g id="Layer_4"/><g id="Layer_5"/><g id="Layer_6"/><g id="Layer_7"/><g id="Layer_8"/><g id="Layer_9"/><g id="Layer_10"/><g id="Layer_11"/><g id="Layer_12"/><g id="Layer_13"/><g id="Layer_14"/><g id="Layer_15"/><g id="Layer_16"/><g id="Layer_17"/><g id="Layer_18"><g><g><path d="M14.9,10.5c-0.8,0.8-1.3,1.7-1.6,2.6c-0.1,0.3-0.4,0.6-0.7,0.7c-0.1,0-0.2,0-0.2,0     c-0.3,0-0.5-0.1-0.7-0.3C10.7,12.5,9.4,12,8,12c-1,0-2,0.3-2.8,0.8C5,13,4.7,13.1,4.5,13c-0.3-0.1-0.5-0.2-0.6-0.5     c-0.4-0.7-0.8-1.5-1-2.3C2,6.5,3.8,2.8,7.3,1.1C7.6,0.9,8,1,8.3,1.2c0.3,0.2,0.5,0.6,0.4,0.9c-0.1,0.7,0,1.4,0.1,2     c0.6,2.6,2.8,4.5,5.5,4.7c0.4,0,0.7,0.3,0.9,0.7C15.2,9.8,15.1,10.3,14.9,10.5z" fill="#FFC10A"/></g></g><g><path d="M31,15c0,5-4.5,9-10,9H8c-3.9,0-7-3.1-7-7c0-2.3,1.2-4.5,3.1-5.8c2.3-1.6,5.5-1.5,7.8,0    c0.4-0.7,0.9-1.4,1.5-2.1C15.3,7.1,18.1,6,21,6C26.5,6,31,10,31,15z" fill="#607C8B"/></g></g><g id="Layer_19"/><g id="Layer_20"/><g id="Layer_21"/><g id="Layer_22"/><g id="Layer_23"/><g id="Layer_24"/><g id="Layer_25"/><g id="Wearher"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="teal"  aria-label="Modo Escuro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo Escuro" for="__palette_0" hidden>
+        <?xml version="1.0" ?><svg data-name="Layer 1" id="Layer_1" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><style>.cls-1{fill:#efcc00;}.cls-2{fill:none;stroke:#efcc00;stroke-linecap:round;stroke-miterlimit:10;stroke-width:3px;}</style></defs><title/><circle class="cls-1" cx="32" cy="32" r="17"/><line class="cls-2" x1="32" x2="32" y1="5" y2="11"/><line class="cls-2" x1="32" x2="32" y1="53" y2="59"/><line class="cls-2" x1="59" x2="53" y1="32" y2="32"/><line class="cls-2" x1="11" x2="5" y1="32" y2="32"/><line class="cls-2" x1="51.09" x2="46.85" y1="12.91" y2="17.15"/><line class="cls-2" x1="17.15" x2="12.91" y1="46.85" y2="51.09"/><line class="cls-2" x1="51.09" x2="46.85" y1="51.09" y2="46.85"/><line class="cls-2" x1="17.15" x2="12.91" y1="17.15" y2="12.91"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/LabTelecomUnB/AuRORA-doc" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AuRORA-doc
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Início
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guias/documentacao/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guias de Contribuição
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../requisitos/perfil_do_usuario/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Requisitos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Arquitetura
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../id_visual/logo/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Identidade Visual
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../guilhermo/doc_hardware/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Hardware
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../manual/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Manual do usuário
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AuRORA" class="md-nav__button md-logo" aria-label="AuRORA" data-md-component="logo">
+      <img src="../../assets/images/favicon.png" alt="Logo" />
+    </a>
+    AuRORA
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/LabTelecomUnB/AuRORA-doc" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AuRORA-doc
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guias de Contribuição
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guias de Contribuição
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guias/documentacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requisitos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Requisitos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requisitos/perfil_do_usuario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Perfil dos usuários
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requisitos/entrevistas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrevistas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requisitos/introspeccao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introspecção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requisitos/requisitos_elicitados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requisitos elicitados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requisitos/priorizacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Priorização
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requisitos/historias_de_usuario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Histórias de usuário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitetura
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Arquitetura
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../frontend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Banco de dados
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Banco de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#fontes-da-verdade-e-retencao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fontes da verdade e retenção
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrama-entidade-relacionamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrama entidade-relacionamento
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dicionario-de-dados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dicionário de dados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dicionário de dados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#entidade-users" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entidade: users
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entidade-antennas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entidade: antennas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entidade-antenna_commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entidade: antenna_commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entidade-antenna_faults" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entidade: antenna_faults
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entidade-antenna_position_history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entidade: antenna_position_history
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entidade-satellites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entidade: satellites
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entidade-orbital_requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entidade: orbital_requests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entidade-tracking_sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entidade: tracking_sessions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entidade-audit_events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entidade: audit_events
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#valores-dos-campos-categoricos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Valores dos campos categóricos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integridade-e-indices-operacionais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integridade e índices operacionais
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias-no-codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referências no código
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fluxos-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fluxos de operação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../modulos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Módulos do backend
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Módulos do backend
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modulos/auth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autenticação e sessões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modulos/users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usuários e perfis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6_4" id="__nav_4_6_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Antenas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Antenas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modulos/antennas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cadastro e bloqueio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modulos/commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandos e coordenação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modulos/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuração do controlador
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modulos/telemetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Telemetria, falhas e posições
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modulos/realtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notificações e SSE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modulos/hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware e barramento MODBUS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modulos/satellites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Satélites e dados orbitais
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modulos/tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rastreamento e passagens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modulos/weather/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meteorologia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modulos/audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Auditoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identidade Visual
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Identidade Visual
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../id_visual/logo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../id_visual/cores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../id_visual/tipografia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fontes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../id_visual/icons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ícones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../id_visual/grid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guilhermo/doc_hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../manual/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual do usuário
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Manual do usuário
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/acesso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acesso e sessão
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/antenas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoramento das antenas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/controle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Controle manual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/satelites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Satélites e previsão de passagens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/rastreamentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rastreamentos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/historico-diagnostico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Histórico e diagnóstico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/administracao-antenas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administração de antenas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/configuracao-controlador/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuração e manutenção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/administracao-catalogo-usuarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catálogo e usuários
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/auditoria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Auditoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/problemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solução de problemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/glossario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#fontes-da-verdade-e-retencao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fontes da verdade e retenção
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrama-entidade-relacionamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrama entidade-relacionamento
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dicionario-de-dados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dicionário de dados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dicionário de dados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#entidade-users" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entidade: users
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entidade-antennas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entidade: antennas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entidade-antenna_commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entidade: antenna_commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entidade-antenna_faults" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entidade: antenna_faults
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entidade-antenna_position_history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entidade: antenna_position_history
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entidade-satellites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entidade: satellites
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entidade-orbital_requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entidade: orbital_requests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entidade-tracking_sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entidade: tracking_sessions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entidade-audit_events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entidade: audit_events
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#valores-dos-campos-categoricos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Valores dos campos categóricos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integridade-e-indices-operacionais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integridade e índices operacionais
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias-no-codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referências no código
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="banco-de-dados">Banco de dados</h1>
+<p>O AuRORA usa <strong>PostgreSQL</strong> para usuários, antenas, comandos, rastreamentos, dados orbitais e auditoria. O <strong>Redis</strong> guarda sessões de autenticação, tokens temporários de redefinição de senha e cache de buscas SATCAT, com expiração; por isso, não participa do modelo relacional abaixo.</p>
+<p>O modelo relaciona três conjuntos de informações:</p>
+<ul>
+<li><strong>Cadastros:</strong> usuários, antenas e satélites identificam os participantes e recursos das operações.</li>
+<li><strong>Operações:</strong> comandos registram pedidos de controle, e sessões de rastreamento associam uma antena e um satélite a uma passagem agendada.</li>
+<li><strong>Históricos:</strong> posições, falhas, consultas orbitais e auditoria permitem acompanhar o que ocorreu ao longo do tempo.</li>
+</ul>
+<p>Por exemplo, uma sessão de rastreamento aponta para a antena, o satélite e o comando que executa a trajetória. Uma amostra de posição pertence a uma antena e pode ser associada ao comando observado. O diagrama e o dicionário abaixo detalham esses vínculos e os campos de cada registro.</p>
+<h2 id="fontes-da-verdade-e-retencao">Fontes da verdade e retenção</h2>
+<p>A fonte da verdade é o componente consultado para determinar o valor atual de uma informação. O banco mantém os cadastros e pedidos registrados; o controlador informa o estado físico da antena. Cópias em memória e no Redis atendem consultas ou têm validade limitada, conforme a finalidade do dado.</p>
+<table>
+<thead>
+<tr>
+<th>Dado</th>
+<th>Fonte e armazenamento</th>
+<th>Atualização e recuperação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contas e cadastro</td>
+<td>PostgreSQL</td>
+<td>Alterações SQL com auditoria; dependências de autenticação consultam a conta atual.</td>
+</tr>
+<tr>
+<td>Bloqueio administrativo</td>
+<td>Colunas <code>blocked_*</code> de <code>antennas</code></td>
+<td>Persiste com a solicitação de STOP quando aplicável; desbloqueio é ação própria.</td>
+</tr>
+<tr>
+<td>Comandos</td>
+<td><code>antenna_commands</code></td>
+<td>Pedido, alvo, progresso e resultado persistidos; <a href="../modulos/commands/#confirmacao-por-leitura">execução e confirmação</a> no módulo de comandos.</td>
+</tr>
+<tr>
+<td>Rastreamento</td>
+<td><code>tracking_sessions</code></td>
+<td>Agenda e plano; a execução é o comando <code>follow_trajectory</code>.</td>
+</tr>
+<tr>
+<td>Telemetria atual</td>
+<td>Controlador; <code>ObservationStore</code> em memória</td>
+<td>Poller adquire observações datadas; consulta deriva validade pelo tempo. Reinício exige nova aquisição.</td>
+</tr>
+<tr>
+<td>Configuração</td>
+<td>Holding Registers; <code>ControllerConfigurationCache</code> em memória</td>
+<td>Cópia temporária dos parâmetros do controlador, com <a href="../modulos/configuration/#validade-do-cache">validade e invalidação</a> próprias.</td>
+</tr>
+<tr>
+<td>Posições históricas</td>
+<td><code>antenna_position_history</code></td>
+<td>Amostragem por mudança significativa, conforme <a href="../modulos/telemetry/#regras-operacionais">telemetria</a>; retenção padrão de 730 dias.</td>
+</tr>
+<tr>
+<td>Falhas históricas</td>
+<td><code>antenna_faults</code></td>
+<td>Episódios derivados das leituras e frescor; expurgo somente dos encerrados, após 730 dias por padrão.</td>
+</tr>
+<tr>
+<td>Elementos orbitais</td>
+<td>CelesTrak; último GP em <code>satellites</code></td>
+<td>Download controlado; requisições registradas em <code>orbital_requests</code>, com retenção padrão de 30 dias.</td>
+</tr>
+<tr>
+<td>Busca SATCAT</td>
+<td>CelesTrak; cache Redis</td>
+<td>Validade por busca conforme <a href="../modulos/satellites/#regras-operacionais">dados orbitais</a>.</td>
+</tr>
+<tr>
+<td>Sessões e tokens</td>
+<td>Redis</td>
+<td>Prazos, consumo e revogação; perda dos registros exige novo login/token.</td>
+</tr>
+<tr>
+<td>Clima</td>
+<td>Open-Meteo; memória do processo</td>
+<td>Uma localização de referência para a rede; validade e falha de atualização explícitas.</td>
+</tr>
+<tr>
+<td>Notificações SSE</td>
+<td><code>AntennaEventBroker</code> e filas em memória</td>
+<td>Snapshot em cada conexão; sem armazenamento durável ou replay por ID.</td>
+</tr>
+<tr>
+<td>Auditoria</td>
+<td><code>audit_events</code></td>
+<td>Ações e tentativas; sem expurgo na tarefa de retenção implementada.</td>
+</tr>
+</tbody>
+</table>
+<p>Para limitar o volume dos históricos sujeitos a expurgo, a tarefa de retenção roda diariamente, em lotes de 1.000 por padrão, e registra as contagens no log. Os prazos são configuráveis em <code>Settings</code>; o tamanho do lote é a constante <code>BATCH_SIZE</code> de <code>app/bootstrap/retention.py</code>. A aplicação não mantém um registro SQL de cada ponto calculado/enviado nem exportação geral dos históricos por uma API própria.</p>
+<h2 id="diagrama-entidade-relacionamento">Diagrama entidade-relacionamento</h2>
+<p>Uma chave primária identifica cada registro, e uma chave estrangeira vincula esse registro a outro. No diagrama, <code>PK</code> e <code>FK</code> indicam essas chaves; <code>||</code> representa uma referência obrigatória, <code>|o</code> uma referência opcional e <code>o{</code> zero ou muitos registros. Por exemplo, uma antena pode receber vários comandos, e cada comando pertence a uma antena.</p>
+<pre class="mermaid"><code>erDiagram
+    users {
+        int id PK
+        varchar name
+        varchar email
+        varchar password_hash
+        varchar role
+        boolean is_active
+    }
+    antennas {
+        int id PK
+        varchar name
+        smallint slave_id
+        numeric latitude
+        numeric longitude
+        numeric altitude_m
+        text blocked_reason
+        int blocked_by_user_id FK
+        timestamptz blocked_at
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    antenna_commands {
+        uuid id PK
+        int antenna_id FK
+        varchar type
+        varchar status
+        jsonb parameters
+        jsonb target
+        int requested_by_user_id FK
+        varchar idempotency_key
+        varchar end_reason
+        timestamptz requested_at
+        timestamptz sent_at
+        timestamptz written_at
+        timestamptz deadline_at
+        timestamptz finished_at
+        int points_sent
+        timestamptz started_at
+    }
+    antenna_faults {
+        bigint id PK
+        int antenna_id FK
+        varchar code
+        varchar axis
+        numeric observed_position
+        numeric expected_position
+        timestamptz detected_at
+        timestamptz cleared_at
+    }
+    antenna_position_history {
+        bigint id PK
+        int antenna_id FK
+        numeric azimuth
+        numeric elevation
+        timestamptz observed_at
+        uuid command_id FK
+    }
+    satellites {
+        int id PK
+        int norad_catalog_id
+        varchar name
+        varchar orbit_type
+        boolean enabled
+        jsonb gp
+        timestamptz gp_epoch
+        timestamptz gp_fetched_at
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    orbital_requests {
+        bigint id PK
+        int satellite_id FK
+        timestamptz requested_at
+        varchar outcome
+        text detail
+    }
+    tracking_sessions {
+        uuid id PK
+        int antenna_id FK
+        int satellite_id FK
+        timestamptz orbital_epoch
+        int requested_by_user_id FK
+        varchar status
+        timestamptz window_start
+        timestamptz window_end
+        jsonb trajectory
+        uuid command_id FK
+        varchar failure_code
+        timestamptz created_at
+        timestamptz finished_at
+    }
+    audit_events {
+        bigint id PK
+        timestamptz occurred_at
+        varchar action
+        varchar result
+        varchar actor_type
+        varchar actor_id
+        varchar resource_type
+        varchar resource_id
+        jsonb changes
+        jsonb metadata
+        varchar request_id
+        varchar ip_address
+        text user_agent
+    }
+
+    users |o--o{ antenna_commands : solicita
+    users |o--o{ antennas : bloqueia
+    users |o--o{ tracking_sessions : solicita
+    antennas ||--o{ antenna_commands : recebe
+    antennas ||--o{ antenna_faults : apresenta
+    antennas ||--o{ antenna_position_history : registra
+    antennas ||--o{ tracking_sessions : executa
+    satellites ||--o{ orbital_requests : consulta
+    satellites ||--o{ tracking_sessions : rastreado
+    antenna_commands |o--o{ antenna_position_history : origina
+    antenna_commands |o--o| tracking_sessions : executa</code></pre>
+<p>Os identificadores variam conforme o registro: usuários, antenas e satélites usam inteiros; comandos e sessões de rastreamento usam UUIDs; históricos e auditoria usam BIGINT com Identity. <code>audit_events</code> usa identificadores textuais para ator e recurso, sem chaves estrangeiras. Os tipos completos, limites e campos opcionais estão no dicionário.</p>
+<h2 id="dicionario-de-dados">Dicionário de dados</h2>
+<p>“Obrigatório” significa que o campo não aceita <code>NULL</code>; “opcional”, que aceita. Em <strong>Tamanho</strong>, <code>VARCHAR</code> usa o limite de caracteres e <code>NUMERIC</code> usa precisão e escala (<code>9,6</code>, por exemplo). <code>—</code> indica que não há tamanho declarado. <code>TIMESTAMPTZ</code> é data e hora com fuso.</p>
+<h3 id="entidade-users">Entidade: <code>users</code></h3>
+<p><strong>Descrição:</strong> Guarda as contas dos usuários que acessam o AuRORA.</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Propriedades do atributo</th>
+<th>Tipo de dado</th>
+<th>Tamanho</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Chave primária; obrigatório</td>
+<td>INTEGER</td>
+<td>—</td>
+<td>Identificador da conta.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Obrigatório</td>
+<td>VARCHAR</td>
+<td>255</td>
+<td>Nome do usuário.</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td>Obrigatório; único sem diferenciar maiúsculas e minúsculas</td>
+<td>VARCHAR</td>
+<td>255</td>
+<td>E-mail de acesso.</td>
+</tr>
+<tr>
+<td><code>password_hash</code></td>
+<td>Obrigatório</td>
+<td>VARCHAR</td>
+<td>255</td>
+<td>Hash da senha.</td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td>Obrigatório</td>
+<td>VARCHAR</td>
+<td>6</td>
+<td>Papel <code>admin</code> ou <code>normal</code>; padrão <code>normal</code>.</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>Obrigatório</td>
+<td>BOOLEAN</td>
+<td>—</td>
+<td>Indica se a conta está ativa; padrão <code>true</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="entidade-antennas">Entidade: <code>antennas</code></h3>
+<p><strong>Descrição:</strong> Cadastra as antenas e o endereço de cada controlador no barramento MODBUS.</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Propriedades do atributo</th>
+<th>Tipo de dado</th>
+<th>Tamanho</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Chave primária; obrigatório</td>
+<td>INTEGER</td>
+<td>—</td>
+<td>Identificador da antena.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Obrigatório; único sem diferenciar maiúsculas e minúsculas</td>
+<td>VARCHAR</td>
+<td>255</td>
+<td>Nome da antena.</td>
+</tr>
+<tr>
+<td><code>slave_id</code></td>
+<td>Obrigatório; único</td>
+<td>SMALLINT</td>
+<td>—</td>
+<td>Endereço MODBUS, entre 1 e 254.</td>
+</tr>
+<tr>
+<td><code>latitude</code></td>
+<td>Obrigatório</td>
+<td>NUMERIC</td>
+<td>9,6</td>
+<td>Latitude, entre −90 e 90 graus.</td>
+</tr>
+<tr>
+<td><code>longitude</code></td>
+<td>Obrigatório</td>
+<td>NUMERIC</td>
+<td>9,6</td>
+<td>Longitude, entre −180 e 180 graus.</td>
+</tr>
+<tr>
+<td><code>altitude_m</code></td>
+<td>Obrigatório</td>
+<td>NUMERIC</td>
+<td>7,2</td>
+<td>Altitude da antena em metros, entre −500 e 9.000; usada na previsão de passagens e na consulta meteorológica.</td>
+</tr>
+<tr>
+<td><code>blocked_reason</code></td>
+<td>Opcional</td>
+<td>TEXT</td>
+<td>—</td>
+<td>Motivo do bloqueio administrativo atual; preenchido significa antena bloqueada.</td>
+</tr>
+<tr>
+<td><code>blocked_by_user_id</code></td>
+<td>Chave estrangeira; opcional</td>
+<td>INTEGER</td>
+<td>—</td>
+<td>Administrador que bloqueou; referencia <code>users.id</code>.</td>
+</tr>
+<tr>
+<td><code>blocked_at</code></td>
+<td>Opcional</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Data do bloqueio atual.</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>Obrigatório</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Data de criação.</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>Obrigatório</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Data da última atualização.</td>
+</tr>
+</tbody>
+</table>
+<p><code>blocked_reason</code> e <code>blocked_at</code> são preenchidos ou vazios juntos, e <code>blocked_by_user_id</code> só existe com um bloqueio. O histórico de bloqueios e liberações fica em <code>audit_events</code>.</p>
+<h3 id="entidade-antenna_commands">Entidade: <code>antenna_commands</code></h3>
+<p><strong>Descrição:</strong> Registra cada comando físico solicitado à antena e o resultado observado.</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Propriedades do atributo</th>
+<th>Tipo de dado</th>
+<th>Tamanho</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Chave primária; obrigatório</td>
+<td>UUID</td>
+<td>—</td>
+<td>Identificador do comando.</td>
+</tr>
+<tr>
+<td><code>antenna_id</code></td>
+<td>Chave estrangeira; obrigatório</td>
+<td>INTEGER</td>
+<td>—</td>
+<td>Antena destinatária; referencia <code>antennas.id</code>.</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>Obrigatório</td>
+<td>VARCHAR</td>
+<td>24</td>
+<td>Tipo de comando físico.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>Obrigatório</td>
+<td>VARCHAR</td>
+<td>9</td>
+<td>Estado do comando.</td>
+</tr>
+<tr>
+<td><code>parameters</code></td>
+<td>Obrigatório</td>
+<td>JSONB</td>
+<td>—</td>
+<td>Pedido da operação, no formato do corpo da rota (<code>write_configuration</code> guarda <code>{"configuration": …}</code>).</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td>Opcional</td>
+<td>JSONB</td>
+<td>—</td>
+<td>Alvo absoluto calculado e validado para um movimento.</td>
+</tr>
+<tr>
+<td><code>requested_by_user_id</code></td>
+<td>Chave estrangeira; opcional</td>
+<td>INTEGER</td>
+<td>—</td>
+<td>Usuário solicitante; no <code>follow_trajectory</code>, quem agendou a sessão; vazio no STOP criado pelo sistema. Referencia <code>users.id</code>.</td>
+</tr>
+<tr>
+<td><code>idempotency_key</code></td>
+<td>Opcional; único por antena e solicitante quando informado</td>
+<td>VARCHAR</td>
+<td>255</td>
+<td>Chave usada para identificar pedidos repetidos do mesmo cliente.</td>
+</tr>
+<tr>
+<td><code>end_reason</code></td>
+<td>Opcional</td>
+<td>VARCHAR</td>
+<td>23</td>
+<td>Motivo do fim quando o comando não termina com sucesso; em <code>aborting</code>, o motivo com que ele terminará quando o STOP for confirmado.</td>
+</tr>
+<tr>
+<td><code>requested_at</code></td>
+<td>Obrigatório</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Data da solicitação.</td>
+</tr>
+<tr>
+<td><code>sent_at</code></td>
+<td>Opcional</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Intenção da última escrita, gravada antes do envio para preservar a intenção num reinício.</td>
+</tr>
+<tr>
+<td><code>written_at</code></td>
+<td>Opcional</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Fim da última escrita, inclusive sem resposta; só leituras iniciadas depois desse instante confirmam o resultado.</td>
+</tr>
+<tr>
+<td><code>deadline_at</code></td>
+<td>Opcional</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Prazo para a leitura confirmar o resultado; vazio no STOP, que não vence.</td>
+</tr>
+<tr>
+<td><code>finished_at</code></td>
+<td>Opcional; exigido em estados finais</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Data de encerramento do comando.</td>
+</tr>
+<tr>
+<td><code>points_sent</code></td>
+<td>Obrigatório</td>
+<td>INTEGER</td>
+<td>—</td>
+<td>Pontos da trajetória com escrita confirmada (<code>follow_trajectory</code>); não negativo, inicialmente zero.</td>
+</tr>
+<tr>
+<td><code>started_at</code></td>
+<td>Opcional</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Início do percurso no controlador (<code>follow_trajectory</code>).</td>
+</tr>
+</tbody>
+</table>
+<p>Há no máximo um comando não <code>stop</code> e um <code>stop</code> abertos por antena.</p>
+<h3 id="entidade-antenna_faults">Entidade: <code>antenna_faults</code></h3>
+<p><strong>Descrição:</strong> Registra episódios de falha detectados na telemetria ou na comunicação com a antena.</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Propriedades do atributo</th>
+<th>Tipo de dado</th>
+<th>Tamanho</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Chave primária; identidade; obrigatório</td>
+<td>BIGINT</td>
+<td>—</td>
+<td>Identificador do episódio.</td>
+</tr>
+<tr>
+<td><code>antenna_id</code></td>
+<td>Chave estrangeira; obrigatório</td>
+<td>INTEGER</td>
+<td>—</td>
+<td>Antena com falha; referencia <code>antennas.id</code>.</td>
+</tr>
+<tr>
+<td><code>code</code></td>
+<td>Obrigatório</td>
+<td>VARCHAR</td>
+<td>22</td>
+<td>Código da falha detectada.</td>
+</tr>
+<tr>
+<td><code>axis</code></td>
+<td>Opcional</td>
+<td>VARCHAR</td>
+<td>9</td>
+<td>Eixo <code>azimuth</code> ou <code>elevation</code>; <code>NULL</code> para falha global.</td>
+</tr>
+<tr>
+<td><code>observed_position</code></td>
+<td>Opcional</td>
+<td>NUMERIC</td>
+<td>8,4</td>
+<td>Posição observada no início da falha de eixo.</td>
+</tr>
+<tr>
+<td><code>expected_position</code></td>
+<td>Opcional</td>
+<td>NUMERIC</td>
+<td>8,4</td>
+<td>Posição alvo lida no início da falha de eixo.</td>
+</tr>
+<tr>
+<td><code>detected_at</code></td>
+<td>Obrigatório</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Início do episódio.</td>
+</tr>
+<tr>
+<td><code>cleared_at</code></td>
+<td>Opcional</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Fim do episódio; <code>NULL</code> significa falha ativa.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="entidade-antenna_position_history">Entidade: <code>antenna_position_history</code></h3>
+<p><strong>Descrição:</strong> Guarda amostras relevantes de posição e a operação associada, quando houver.</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Propriedades do atributo</th>
+<th>Tipo de dado</th>
+<th>Tamanho</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Chave primária; identidade; obrigatório</td>
+<td>BIGINT</td>
+<td>—</td>
+<td>Identificador da amostra.</td>
+</tr>
+<tr>
+<td><code>antenna_id</code></td>
+<td>Chave estrangeira; obrigatório</td>
+<td>INTEGER</td>
+<td>—</td>
+<td>Antena observada; referencia <code>antennas.id</code>.</td>
+</tr>
+<tr>
+<td><code>azimuth</code></td>
+<td>Obrigatório</td>
+<td>NUMERIC</td>
+<td>8,4</td>
+<td>Azimute observado, em graus.</td>
+</tr>
+<tr>
+<td><code>elevation</code></td>
+<td>Obrigatório</td>
+<td>NUMERIC</td>
+<td>8,4</td>
+<td>Elevação observada, em graus.</td>
+</tr>
+<tr>
+<td><code>observed_at</code></td>
+<td>Obrigatório</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Instante da observação.</td>
+</tr>
+<tr>
+<td><code>command_id</code></td>
+<td>Chave estrangeira; opcional</td>
+<td>UUID</td>
+<td>—</td>
+<td>Comando que explica a posição; no rastreamento, o <code>follow_trajectory</code> aberto. Referencia <code>antenna_commands.id</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Comandos referenciados não podem ser apagados.</p>
+<h3 id="entidade-satellites">Entidade: <code>satellites</code></h3>
+<p><strong>Descrição:</strong> Mantém o catálogo de satélites disponíveis para planejamento de rastreamento. Administradores cadastram cada satélite pelo número NORAD; nome, classe orbital e elementos vêm do CelesTrak.</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Propriedades do atributo</th>
+<th>Tipo de dado</th>
+<th>Tamanho</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Chave primária; obrigatório</td>
+<td>INTEGER</td>
+<td>—</td>
+<td>Identificador interno.</td>
+</tr>
+<tr>
+<td><code>norad_catalog_id</code></td>
+<td>Obrigatório; único</td>
+<td>INTEGER</td>
+<td>—</td>
+<td>Identificador NORAD do satélite.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Obrigatório</td>
+<td>VARCHAR</td>
+<td>255</td>
+<td>Nome do satélite.</td>
+</tr>
+<tr>
+<td><code>orbit_type</code></td>
+<td>Obrigatório</td>
+<td>VARCHAR</td>
+<td>3</td>
+<td>Classe orbital: <code>LEO</code>, <code>MEO</code> ou <code>GEO</code>.</td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>Obrigatório</td>
+<td>BOOLEAN</td>
+<td>—</td>
+<td>Indica se o satélite está habilitado; padrão <code>true</code>.</td>
+</tr>
+<tr>
+<td><code>gp</code></td>
+<td>Opcional</td>
+<td>JSONB</td>
+<td>—</td>
+<td>Último conjunto de elementos orbitais (OMM) recebido do CelesTrak.</td>
+</tr>
+<tr>
+<td><code>gp_epoch</code></td>
+<td>Opcional</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Época desse conjunto; um conjunto só substitui outro mais antigo.</td>
+</tr>
+<tr>
+<td><code>gp_fetched_at</code></td>
+<td>Opcional</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Data da consulta que obteve o conjunto.</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>Obrigatório</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Data de criação.</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>Obrigatório</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Data da última atualização.</td>
+</tr>
+</tbody>
+</table>
+<p><code>gp</code>, <code>gp_epoch</code> e <code>gp_fetched_at</code> são preenchidos ou vazios juntos.</p>
+<h3 id="entidade-orbital_requests">Entidade: <code>orbital_requests</code></h3>
+<p><strong>Descrição:</strong> Registra as consultas aos dados orbitais do CelesTrak e seus resultados.</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Propriedades do atributo</th>
+<th>Tipo de dado</th>
+<th>Tamanho</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Chave primária; identidade; obrigatório</td>
+<td>BIGINT</td>
+<td>—</td>
+<td>Identificador da consulta.</td>
+</tr>
+<tr>
+<td><code>satellite_id</code></td>
+<td>Chave estrangeira; obrigatório</td>
+<td>INTEGER</td>
+<td>—</td>
+<td>Satélite consultado; referencia <code>satellites.id</code>.</td>
+</tr>
+<tr>
+<td><code>requested_at</code></td>
+<td>Obrigatório</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Data da consulta ao CelesTrak.</td>
+</tr>
+<tr>
+<td><code>outcome</code></td>
+<td>Obrigatório</td>
+<td>VARCHAR</td>
+<td>11</td>
+<td>Resultado: <code>pending</code>, <code>downloaded</code>, <code>no_data</code>, <code>failed</code> ou <code>unreachable</code>.</td>
+</tr>
+<tr>
+<td><code>detail</code></td>
+<td>Condicional: obrigatório se <code>outcome</code> for <code>failed</code> ou <code>unreachable</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td>Detalhe da falha; ausente nos demais resultados.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="entidade-tracking_sessions">Entidade: <code>tracking_sessions</code></h3>
+<p><strong>Descrição:</strong> Guarda o agendamento e o plano das sessões de rastreamento. Depois do início, o progresso e o resultado ficam no comando apontado por <code>command_id</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Propriedades do atributo</th>
+<th>Tipo de dado</th>
+<th>Tamanho</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Chave primária; obrigatório</td>
+<td>UUID</td>
+<td>—</td>
+<td>Identificador da sessão.</td>
+</tr>
+<tr>
+<td><code>antenna_id</code></td>
+<td>Chave estrangeira; obrigatório</td>
+<td>INTEGER</td>
+<td>—</td>
+<td>Antena utilizada; referencia <code>antennas.id</code>.</td>
+</tr>
+<tr>
+<td><code>satellite_id</code></td>
+<td>Chave estrangeira; obrigatório</td>
+<td>INTEGER</td>
+<td>—</td>
+<td>Satélite rastreado; referencia <code>satellites.id</code>.</td>
+</tr>
+<tr>
+<td><code>orbital_epoch</code></td>
+<td>Opcional</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Época dos elementos orbitais usados no último planejamento.</td>
+</tr>
+<tr>
+<td><code>requested_by_user_id</code></td>
+<td>Chave estrangeira; opcional</td>
+<td>INTEGER</td>
+<td>—</td>
+<td>Usuário solicitante; referencia <code>users.id</code>.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>Obrigatório</td>
+<td>VARCHAR</td>
+<td>9</td>
+<td>Estado do rastreamento.</td>
+</tr>
+<tr>
+<td><code>window_start</code></td>
+<td>Obrigatório</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Início da janela planejada.</td>
+</tr>
+<tr>
+<td><code>window_end</code></td>
+<td>Obrigatório</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Fim da janela, obrigatoriamente posterior ao início.</td>
+</tr>
+<tr>
+<td><code>trajectory</code></td>
+<td>Obrigatório</td>
+<td>JSONB</td>
+<td>—</td>
+<td>Pontos planejados no agendamento (<code>instant</code>, <code>azimuth</code>, <code>elevation</code>, no formato dos pontos de <code>follow_trajectory</code>). Depois do início, os pontos executados, recalculados na preparação, vêm do comando.</td>
+</tr>
+<tr>
+<td><code>command_id</code></td>
+<td>Chave estrangeira; única; obrigatória se <code>status = 'started'</code></td>
+<td>UUID</td>
+<td>—</td>
+<td>Comando <code>follow_trajectory</code> que executa a passagem; referencia <code>antenna_commands.id</code>.</td>
+</tr>
+<tr>
+<td><code>failure_code</code></td>
+<td>Condicional: obrigatório se, e só se, <code>status = 'failed'</code></td>
+<td>VARCHAR</td>
+<td>24</td>
+<td>Por que a sessão não começou.</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>Obrigatório</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Data de criação.</td>
+</tr>
+<tr>
+<td><code>finished_at</code></td>
+<td>Opcional; exigido em <code>cancelled</code> e <code>failed</code></td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Encerramento da sessão antes do início.</td>
+</tr>
+</tbody>
+</table>
+<p>Para uma mesma antena, janelas de sessões <code>scheduled</code> e <code>started</code> não podem se sobrepor.</p>
+<h3 id="entidade-audit_events">Entidade: <code>audit_events</code></h3>
+<p><strong>Descrição:</strong> Registra ações e tentativas auditáveis, com ator, recurso e contexto disponível.</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Propriedades do atributo</th>
+<th>Tipo de dado</th>
+<th>Tamanho</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Chave primária; identidade; obrigatório</td>
+<td>BIGINT</td>
+<td>—</td>
+<td>Identificador do evento, também usado para ordenar eventos do mesmo instante.</td>
+</tr>
+<tr>
+<td><code>occurred_at</code></td>
+<td>Obrigatório</td>
+<td>TIMESTAMPTZ</td>
+<td>—</td>
+<td>Instante da ação ou tentativa.</td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td>Obrigatório</td>
+<td>VARCHAR</td>
+<td>100</td>
+<td>Ação executada ou tentada.</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td>Obrigatório</td>
+<td>VARCHAR</td>
+<td>7</td>
+<td>Resultado da ação ou da tentativa.</td>
+</tr>
+<tr>
+<td><code>actor_type</code></td>
+<td>Obrigatório</td>
+<td>VARCHAR</td>
+<td>9</td>
+<td>Tipo de ator.</td>
+</tr>
+<tr>
+<td><code>actor_id</code></td>
+<td>Opcional</td>
+<td>VARCHAR</td>
+<td>255</td>
+<td>Identificador textual do ator.</td>
+</tr>
+<tr>
+<td><code>resource_type</code></td>
+<td>Obrigatório</td>
+<td>VARCHAR</td>
+<td>50</td>
+<td>Tipo do recurso afetado.</td>
+</tr>
+<tr>
+<td><code>resource_id</code></td>
+<td>Opcional</td>
+<td>VARCHAR</td>
+<td>255</td>
+<td>Identificador textual do recurso.</td>
+</tr>
+<tr>
+<td><code>changes</code></td>
+<td>Obrigatório</td>
+<td>JSONB</td>
+<td>—</td>
+<td>Alterações registradas.</td>
+</tr>
+<tr>
+<td><code>metadata</code></td>
+<td>Obrigatório</td>
+<td>JSONB</td>
+<td>—</td>
+<td>Informações adicionais do evento; numa recusa, inclui <code>error</code> com o código do erro.</td>
+</tr>
+<tr>
+<td><code>request_id</code></td>
+<td>Opcional</td>
+<td>VARCHAR</td>
+<td>64</td>
+<td>Identificador da requisição HTTP, quando disponível.</td>
+</tr>
+<tr>
+<td><code>ip_address</code></td>
+<td>Opcional</td>
+<td>VARCHAR</td>
+<td>64</td>
+<td>Endereço IP de origem.</td>
+</tr>
+<tr>
+<td><code>user_agent</code></td>
+<td>Opcional</td>
+<td>TEXT</td>
+<td>—</td>
+<td>Agente HTTP do cliente.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="valores-dos-campos-categoricos">Valores dos campos categóricos</h2>
+<p>Os campos abaixo são armazenados como <code>VARCHAR</code> do tamanho do maior valor, e um CHECK <code>ck_&lt;tabela&gt;_&lt;coluna&gt;</code> restringe cada um aos valores listados.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valores implementados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>users.role</code></td>
+<td><code>admin</code>, <code>normal</code></td>
+</tr>
+<tr>
+<td><code>satellites.orbit_type</code></td>
+<td><code>LEO</code>, <code>MEO</code>, <code>GEO</code></td>
+</tr>
+<tr>
+<td><code>antenna_commands.type</code></td>
+<td><code>move_polar</code>, <code>move_absolute</code>, <code>move_incremental</code>, <code>follow_trajectory</code>, <code>stop</code>, <code>enable_motors</code>, <code>disable_motors</code>, <code>reset_motors</code>, <code>calibrate_position</code>, <code>write_configuration</code>, <code>set_clock</code>, <code>reset_controller</code>, <code>restore_factory_defaults</code></td>
+</tr>
+<tr>
+<td><code>antenna_commands.status</code></td>
+<td><code>pending</code>, <code>running</code>, <code>aborting</code>, <code>succeeded</code>, <code>failed</code>, <code>cancelled</code></td>
+</tr>
+<tr>
+<td><code>antenna_commands.end_reason</code></td>
+<td><code>superseded</code>, <code>stopped</code>, <code>antenna_blocked</code>, <code>preflight_rejected</code>, <code>no_response</code>, <code>invalid_response</code>, <code>bus_unavailable</code>, <code>not_confirmed</code>, <code>backend_restart</code>, <code>motion_timeout</code>, <code>position_stalled</code>, <code>preparation_timeout</code>, <code>tracking_timeout</code>, <code>trajectory_failed</code>, <code>trajectory_underrun</code>, <code>trajectory_write_failed</code>, <code>antenna_faulted</code></td>
+</tr>
+<tr>
+<td><code>antenna_faults.code</code></td>
+<td><code>motor_alarm</code>, <code>travel_limit</code>, <code>storage_error</code>, <code>trajectory_failed</code>, <code>trajectory_out_of_sync</code>, <code>driver_alarm</code>, <code>minimum_limit</code>, <code>maximum_limit</code>, <code>out_of_sync</code>, <code>communication_lost</code></td>
+</tr>
+<tr>
+<td><code>antenna_faults.axis</code></td>
+<td><code>azimuth</code>, <code>elevation</code></td>
+</tr>
+<tr>
+<td><code>orbital_requests.outcome</code></td>
+<td><code>pending</code>, <code>downloaded</code>, <code>no_data</code>, <code>failed</code>, <code>unreachable</code></td>
+</tr>
+<tr>
+<td><code>tracking_sessions.status</code></td>
+<td><code>scheduled</code>, <code>started</code>, <code>cancelled</code>, <code>failed</code></td>
+</tr>
+<tr>
+<td><code>tracking_sessions.failure_code</code></td>
+<td><code>preflight_rejected</code>, <code>orbital_data_unavailable</code>, <code>antenna_busy</code></td>
+</tr>
+<tr>
+<td><code>audit_events.actor_type</code></td>
+<td><code>user</code>, <code>system</code>, <code>anonymous</code></td>
+</tr>
+<tr>
+<td><code>audit_events.result</code></td>
+<td><code>success</code>, <code>failed</code>, <code>denied</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="integridade-e-indices-operacionais">Integridade e índices operacionais</h2>
+<table>
+<thead>
+<tr>
+<th>Tabela</th>
+<th>Regras implementadas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>users</code></td>
+<td>E-mail único por <code>lower(email)</code>; enums são <code>VARCHAR</code> com CHECK.</td>
+</tr>
+<tr>
+<td><code>antennas</code></td>
+<td>Nome único por <code>lower(name)</code>, <code>slave_id</code> único e de 1 a 254; limites de coordenadas e altitude; coerência dos campos de bloqueio.</td>
+</tr>
+<tr>
+<td><code>antenna_commands</code></td>
+<td>Chave de idempotência única por antena e solicitante quando presente; no máximo um comando não STOP e um STOP com <code>finished_at IS NULL</code>; CHECK: estado final se, e só se, <code>finished_at</code> preenchido; <code>points_sent</code> não negativo.</td>
+</tr>
+<tr>
+<td><code>antenna_faults</code></td>
+<td>Índices parciais impedem duas falhas ativas com mesmo código/eixo por antena, tratando separadamente <code>axis IS NULL</code>; índice por antena e data de detecção.</td>
+</tr>
+<tr>
+<td><code>antenna_position_history</code></td>
+<td>Índice por antena e data observada.</td>
+</tr>
+<tr>
+<td><code>satellites</code></td>
+<td>NORAD único, índice por nome e CHECK que exige GP, época e aquisição preenchidos ou vazios juntos.</td>
+</tr>
+<tr>
+<td><code>orbital_requests</code></td>
+<td>Detalhe preenchido exatamente em <code>failed</code>/<code>unreachable</code>; índices por satélite/data e data de requisição. A FK para satélite usa CASCADE.</td>
+</tr>
+<tr>
+<td><code>tracking_sessions</code></td>
+<td>Janela com fim posterior ao início; exclusão GiST de janelas sobrepostas para <code>scheduled</code> e <code>started</code>; <code>command_id</code> único e presente só em <code>started</code>; coerência de status e encerramento; <code>failure_code</code> presente só em <code>failed</code>.</td>
+</tr>
+<tr>
+<td><code>audit_events</code></td>
+<td>Índices por instante, recurso, ator, ação e request ID. IDs de ator e recurso são textuais e não possuem FK.</td>
+</tr>
+</tbody>
+</table>
+<p>As FKs de comandos, rastreamentos, posições, falhas e bloqueios usam RESTRICT quando declaradas assim nos modelos. Os casos de uso controlam os commits por <code>transaction()</code>; repositórios acrescentam ou atualizam os objetos na sessão recebida. A exclusão temporal de tracking usa <code>btree_gist</code>, instalada pela migração.</p>
+<p><code>TrackingSession.trajectory</code> persiste como JSONB os pontos planejados no agendamento. Ao iniciar, o agendador recalcula a trajetória com os elementos orbitais atuais, ajusta o azimute à faixa do controlador e grava esses pontos nos parâmetros do comando <code>follow_trajectory</code>, que guarda o progresso em <code>points_sent</code>. A coluna <code>trajectory</code> não é atualizada nesse momento; a sessão passa a expor os pontos do comando, e <code>orbital_epoch</code> recebe a época usada no novo cálculo, sem uma cópia completa dos inputs científicos. <code>AuditEvent.event_metadata</code> é o atributo Python correspondente à coluna SQL <code>metadata</code>.</p>
+<h2 id="referencias-no-codigo">Referências no código</h2>
+<ul>
+<li><code>app/users/models.py</code></li>
+<li><code>app/antennas/models.py</code></li>
+<li><code>app/antennas/commands/models.py</code></li>
+<li><code>app/antennas/faults/models.py</code></li>
+<li><code>app/antennas/history/models.py</code></li>
+<li><code>app/satellites/models.py</code></li>
+<li><code>app/tracking/models.py</code></li>
+<li><code>app/audit/models.py</code></li>
+<li><code>app/persistence/base.py</code></li>
+<li><code>app/persistence/database.py</code></li>
+<li><code>app/bootstrap/retention.py</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.instant", "navigation.indexes", "navigation.top"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../javascripts/tablesort.js"></script>
+      
+        <script src="../../javascripts/mermaid.js"></script>
+      
+        <script src="../../javascripts/diagrams.js"></script>
+      
+    
+  </body>
+</html>

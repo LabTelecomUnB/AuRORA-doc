@@ -85,3 +85,105 @@
     font-size: 2em !important;
     margin: 0.67em 0 !important;
 }
+
+/* Diagramas de arquitetura */
+.md-typeset .architecture-diagram {
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 1rem 0;
+    padding: 0.75rem;
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: 0.2rem;
+}
+
+.md-typeset .architecture-diagram__expand {
+    display: block;
+    margin: 0 0 0.75rem auto;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.7rem;
+}
+
+.architecture-dialog {
+    width: 94vw;
+    max-width: 94vw;
+    height: 90vh;
+    max-height: 90vh;
+    padding: 0;
+    color: var(--md-default-fg-color);
+    background: var(--md-default-bg-color);
+    border: 1px solid var(--md-default-fg-color--lighter);
+    border-radius: 0.25rem;
+}
+
+.architecture-dialog::backdrop {
+    background: rgb(0 0 0 / 60%);
+}
+
+.architecture-dialog__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.architecture-dialog__header .md-button {
+    padding: 0.25rem 0.6rem;
+}
+
+.architecture-dialog__viewport {
+    height: calc(100% - 3.25rem);
+    overflow: auto;
+    padding: 0.75rem;
+}
+
+.architecture-dialog .mermaid {
+    min-width: var(--architecture-diagram-width, 1800px);
+}
+
+/* Atalhos da página inicial */
+.home-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.md-typeset .home-cards > p {
+    display: flex;
+    margin: 0;
+}
+
+.home-cards a {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
+    padding: 20px 10px;
+    border: 1px solid #6cc99e;
+    border-radius: 20px;
+    box-shadow: 0 8px 16px rgb(0 0 0 / 20%);
+    text-align: center;
+    transition: background-color 0.3s;
+}
+
+.home-cards a:hover,
+.home-cards a:focus-visible {
+    background-color: color-mix(in srgb, #6cc99e 7%, var(--md-default-bg-color));
+}
+
+.md-typeset .home-cards img,
+.md-typeset .home-cards .twemoji,
+.md-typeset .home-cards .twemoji svg {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+@media (max-width: 600px) {
+    .home-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
