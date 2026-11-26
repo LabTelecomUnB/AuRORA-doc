@@ -16,7 +16,6 @@ extra_javascript:
   - javascripts/tablesort.js
   - javascripts/mermaid.js
   - javascripts/diagrams.js
-  - javascripts/logo-theme.js
 
 
 theme:
@@ -92,7 +91,6 @@ nav:
     - Requisitos elicitados: requisitos/requisitos_elicitados.md
     - Priorização: requisitos/priorizacao.md
     - Histórias de usuário: requisitos/historias_de_usuario.md
-    - Backlog: requisitos/backlog.md
   - Arquitetura:
     - arquitetura/index.md
     - Backend: arquitetura/backend.md

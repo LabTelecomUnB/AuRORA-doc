@@ -20,17 +20,12 @@ Documentação do software AuRORA
    ```
 
 ### Executar a documentação
-1. Navegue até o diretório da documentação:
-   ```bash
-   cd aurora-doc
-   ```
-
-2. Execute o servidor de desenvolvimento:
+1. Na raiz do repositório, onde fica o `mkdocs.yml`, execute o servidor de desenvolvimento:
    ```bash
    mkdocs serve
    ```
 
-3. Acesse a documentação no navegador:
+2. Acesse a documentação no navegador:
    ```
    http://127.0.0.1:8000
    ```

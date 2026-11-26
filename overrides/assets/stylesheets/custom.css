@@ -141,3 +141,49 @@
 .architecture-dialog .mermaid {
     min-width: var(--architecture-diagram-width, 1800px);
 }
+
+/* Atalhos da página inicial */
+.home-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.md-typeset .home-cards > p {
+    display: flex;
+    margin: 0;
+}
+
+.home-cards a {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
+    padding: 20px 10px;
+    border: 1px solid #6cc99e;
+    border-radius: 20px;
+    box-shadow: 0 8px 16px rgb(0 0 0 / 20%);
+    text-align: center;
+    transition: background-color 0.3s;
+}
+
+.home-cards a:hover,
+.home-cards a:focus-visible {
+    background-color: color-mix(in srgb, #6cc99e 7%, var(--md-default-bg-color));
+}
+
+.md-typeset .home-cards img,
+.md-typeset .home-cards .twemoji,
+.md-typeset .home-cards .twemoji svg {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+@media (max-width: 600px) {
+    .home-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
