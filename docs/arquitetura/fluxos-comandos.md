@@ -215,7 +215,7 @@ sequenceDiagram
 
 </div>
 
-A API coordena o bloqueio por `AntennaBlockService` e a parada por `request_stop()`. Os efeitos administrativos estão nas [regras de bloqueio](modulos/antennas.md#bloqueio-administrativo); a confirmação física e o reenvio do STOP, nas [regras de comandos](modulos/commands.md#confirmacao-por-leitura).
+A API coordena o bloqueio por `AntennaService` e a parada por `LockedAntennaScope.stop()`. Os efeitos administrativos estão nas [regras de bloqueio](modulos/antennas.md#bloqueio-administrativo); a confirmação física e o reenvio do STOP, nas [regras de comandos](modulos/commands.md#confirmacao-por-leitura).
 
 ## Telemetria, histórico e SSE
 
@@ -254,8 +254,8 @@ O [ciclo de vida do backend](backend.md#partida-e-encerramento) apresenta a aber
 | Admissão e validação de comandos | `app/antennas/commands/service.py`, `validator.py`, `policies.py`. |
 | Execução e decisão do próximo passo | `app/antennas/commands/runner.py`, `handler.py`, `steps.py`, `policies.py`. |
 | Recuperação dos comandos no reinício | `app/antennas/commands/recovery.py`. |
-| Bloqueio e configuração | `app/antennas/blocks/service.py`, `app/antennas/configuration/service.py`. |
+| Bloqueio e configuração | `app/antennas/service.py`, `app/antennas/configuration/service.py`. |
 | Agendamento e preparação das passagens | `app/tracking/service.py`, `scheduler.py`. |
-| Processamento das leituras e frescor | `app/antennas/telemetry/ingestion.py`, `poller.py`, `status.py`. |
-| Transmissão SSE | `app/antennas/realtime/stream.py`. |
+| Processamento das leituras e frescor | `app/antennas/telemetry/monitor.py`, `poller.py`. |
+| Transmissão SSE | `app/realtime/stream.py`. |
 | Partida, recuperação e supervisão | `app/bootstrap/runtime.py`. |

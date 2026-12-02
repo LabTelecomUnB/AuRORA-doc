@@ -12,11 +12,11 @@ Cada leitura tem um instante de aquisição. Isso permite distinguir uma antena 
 
 O monitoramento consulta os controladores em sequência e associa cada resposta aos instantes em que a consulta começou e terminou. A nova leitura atualiza o estado em memória e avisa ao executor de comandos que há informação disponível para decidir o próximo passo.
 
-A mesma leitura alimenta a avaliação de falhas e o histórico de posições. Depois desse processamento, o sistema publica as atualizações de telemetria e avalia as mudanças de estado que precisam ser notificadas. Esses componentes são chamados diretamente pela ingestão; o broker distribui as notificações aos navegadores.
+A mesma leitura alimenta o histórico de posições, gravado em segundo plano, e a avaliação de falhas. Depois desse processamento, o sistema publica as atualizações de telemetria e avalia as mudanças de estado que precisam ser notificadas. Esses componentes são chamados diretamente pela ingestão; o broker distribui as notificações aos navegadores.
 
-Na implementação, `TelemetryPoller.scan_once()` recarrega a lista de antenas e avalia a validade das leituras antes da varredura. Se um controlador não responder, aplica um intervalo de espera individual antes de consultá-lo novamente; uma falha de conexão afeta o ciclo do barramento.
+Na implementação, `TelemetryPoller.scan_once()` lê a lista de antenas do banco a cada varredura (sem o banco, segue com a última lista lida, para que a telemetria continue ao vivo), e avalia a validade das leituras antes da varredura. Se um controlador não responder, aplica um intervalo de espera individual antes de consultá-lo novamente; uma falha de conexão afeta o ciclo do barramento.
 
-`TelemetryIngestor.ingest()` atualiza `ObservationStore` e chama `CommandRunner.notify`. Em seguida, executa `FaultMonitor.evaluate`, `PositionRecorder.record`, publicação de telemetria e avaliação de status, nessa ordem. Falhas no histórico de posições ou na publicação são registradas no log e permitem os efeitos seguintes; falhas no processamento de comandos ou na avaliação de falhas propagam ao poller, que registra o problema e continua a varredura.
+`TelemetryMonitor.ingest()` atualiza `ObservationStore`, acorda o laço de comandos (`CommandRunner.notify_telemetry`), enfileira a posição (`PositionRecorder.enqueue`), grava as transições de falha e comunicação em uma transação (`FaultMonitor.apply`) e publica os eventos, nessa ordem. Falhas no histórico ou na publicação são registradas no log e permitem os efeitos seguintes; uma falha ao gravar as transições propaga ao poller, que registra o problema e continua a varredura.
 
 ### Estado atual e frescor
 
@@ -34,9 +34,9 @@ Uma falha é acompanhada desde sua detecção até deixar de ser observada. Se r
 
 As posições históricas são gravadas quando há uma mudança significativa em pelo menos um eixo, de 0,1000° por padrão. Quando há evidência suficiente, a amostra é associada ao comando que explica o movimento, inclusive durante um rastreamento. Essa associação pode ficar vazia quando a origem da posição não é conhecida. A consulta `GET /antennas/{antenna_id}/positions` devolve cada amostra com sua origem (`origin`): o comando, seu tipo e quem o solicitou; no rastreamento, quem agendou a sessão. A consulta é paginada em blocos de até 500 amostras, e a interface lê todas as páginas do intervalo antes de montar o gráfico. Como só as mudanças são gravadas, a interface também pede `GET /antennas/{antenna_id}/positions/latest?before=<início>`, a última amostra observada até o início do intervalo, para mostrar a posição mantida desde a borda do período.
 
-Na implementação, `FaultMonitor` mantém os episódios em `antenna_faults`; na partida, recupera esse acompanhamento e encerra episódios antigos de perda de comunicação. `AntennaStatusMonitor` parte do pressuposto de que toda antena está comunicando; uma antena que não responde até o prazo de frescor, contado desde que o monitor a viu pela primeira vez, abre um novo episódio. `PositionRecorder` recupera a última amostra do banco no primeiro uso, e `attribute_position()` relaciona a amostra ao comando em `AntennaPositionSample.command_id`.
+Na implementação, `FaultMonitor` mantém os episódios em `antenna_faults`; na partida, recupera esse acompanhamento e encerra episódios antigos de perda de comunicação. `TelemetryMonitor` parte do pressuposto de que toda antena está comunicando; uma antena que não responde até o prazo de frescor, contado desde que o monitor a viu pela primeira vez, abre um novo episódio. `PositionRecorder` recupera a última amostra do banco no primeiro uso, e `attribute_position()` relaciona a amostra, em `AntennaPositionSample.command_id`, ao comando vigente no instante da leitura, porque a gravação ocorre depois dela. Uma posição que não coube na fila ou cuja gravação falhou é tentada de novo na leitura seguinte.
 
-Quando a comunicação retorna, `AntennaStatusMonitor` invalida a configuração em cache para que a próxima consulta leia os parâmetros do controlador.
+Quando a comunicação retorna, `TelemetryMonitor` invalida a configuração em cache para que a próxima consulta leia os parâmetros do controlador.
 
 ## Máquina de estados
 
@@ -58,7 +58,7 @@ As falhas do controlador são obtidas da telemetria. A perda de comunicação é
 | Processo | `ObservationStore` | Última observação por antena; o frescor é recalculado em cada consulta. |
 | PostgreSQL | `antenna_faults` | Episódios de falhas; cleared_at separa ativo de encerrado. |
 | PostgreSQL | `antenna_position_history` | Somente mudanças significativas; sem snapshot completo da telemetria. |
-| Processo | `PositionRecorder e AntennaStatusMonitor` | Última posição gravada e transições já notificadas. |
+| Processo | `PositionRecorder` e `TelemetryMonitor` | Fila e última posição gravada; falhas, comunicação e status já notificados. |
 
 ## Diagrama de classes
 
@@ -77,9 +77,11 @@ classDiagram
         +scan_once() None
         +next_interval() float
     }
-    class TelemetryIngestor {
+    class TelemetryMonitor {
         <<service>>
+        +restore(now) None
         +ingest(antenna, observation) None
+        +evaluate_freshness(antennas, evaluated_at) None
     }
     class ObservationStore {
         <<service>>
@@ -87,18 +89,15 @@ classDiagram
         +get(antenna, evaluated_at) AntennaState
         +get_many(antennas, evaluated_at) list~AntennaState~
     }
-    class AntennaStatusMonitor {
-        <<service>>
-        +evaluate(antenna, evaluated_at) None
-        +evaluate_freshness(antennas, evaluated_at) None
-    }
     class FaultMonitor {
         <<service>>
-        +restore(now) None
-        +evaluate(antenna, observation) None
+        +restore_active(now) dict
+        +apply(antenna_id, transitions, at) None
     }
     class PositionRecorder {
         <<service>>
+        +enqueue(antenna_id, telemetry, observed_at) None
+        +run(stop) None
         +record(antenna_id, telemetry, observed_at) Optional~AntennaPositionSample~
     }
     class PositionHistoryService {
@@ -110,13 +109,10 @@ classDiagram
         <<service>>
         +list_faults(antenna_id, offset, limit) tuple
     }
-    TelemetryPoller ..> TelemetryIngestor
-    TelemetryPoller ..> AntennaStatusMonitor
-    TelemetryIngestor ..> ObservationStore
-    TelemetryIngestor ..> FaultMonitor
-    TelemetryIngestor ..> PositionRecorder
-    TelemetryIngestor ..> AntennaStatusMonitor
-    AntennaStatusMonitor ..> FaultMonitor
+    TelemetryPoller ..> TelemetryMonitor
+    TelemetryMonitor ..> ObservationStore
+    TelemetryMonitor ..> FaultMonitor
+    TelemetryMonitor ..> PositionRecorder
 ```
 
 </div>
@@ -126,22 +122,20 @@ classDiagram
 | Componente | Contrato público | Responsabilidade |
 | --- | --- | --- |
 | `TelemetryPoller` | `async run(stop: asyncio.Event) -> None`<br>`async scan_once() -> None`<br>`next_interval() -> float` | Varredura serial dos controladores e recuo por falha. |
-| `TelemetryIngestor` | `async ingest(antenna: Antenna, observation: Observation) -> None` | Ordena a ingestão e chama os efeitos em sequência. |
+| `TelemetryMonitor` | `async restore(*, now: datetime) -> None`<br>`async ingest(antenna: Antenna, observation: Observation) -> None`<br>`async evaluate_freshness(antennas: Sequence[Antenna], *, evaluated_at: datetime) -> None` | Ordena a ingestão, chama os efeitos em sequência e detecta mudanças de falha, comunicação e estado. |
 | `ObservationStore` | `put(observation: Observation) -> None`<br>`observation(antenna_id: int) -> Observation \| None`<br>`get(antenna: Antenna, *, evaluated_at: datetime \| None=None) -> AntennaState`<br>`get_many(antennas: Sequence[Antenna], *, evaluated_at: datetime \| None=None) -> list[AntennaState]` | Guarda a última observação e projeta o estado com validade. |
-| `AntennaStatusMonitor` | `async evaluate(antenna: Antenna, *, evaluated_at: datetime) -> None`<br>`async evaluate_freshness(antennas: Sequence[Antenna], *, evaluated_at: datetime) -> None` | Detecta mudanças de comunicação e estado. |
-| `FaultMonitor` | `async restore(*, now: datetime) -> None`<br>`async evaluate(antenna: Antenna, observation: Observation) -> None`<br>`async communication_changed(antenna_id: int, *, communicating: bool, at: datetime) -> None` | Abre/encerra episódios de falha e restaura o acompanhamento. |
-| `PositionRecorder` | `async record(antenna_id: int, telemetry: Telemetry, *, observed_at: datetime) -> AntennaPositionSample \| None` | Persiste amostra quando há mudança significativa. |
-| `PositionHistoryService` | `async list_positions(antenna_id: int, start: datetime, end: datetime, *, offset: int=0, limit: int=100) -> list[AntennaPositionSample]`<br>`async latest_position(antenna_id: int) -> AntennaPositionSample \| None` | Consulta posições por intervalo e a última amostra. |
+| `FaultMonitor` | `async restore_active(*, now: datetime) -> dict[int, frozenset[FaultObservation]]`<br>`async apply(antenna_id: int, transitions: Sequence[FaultTransition], *, at: datetime) -> None` | Abre/encerra episódios de falha e restaura o acompanhamento. |
+| `PositionRecorder` | `enqueue(antenna_id: int, telemetry: Telemetry, *, observed_at: datetime) -> None`<br>`async run(stop: asyncio.Event) -> None`<br>`async record(antenna_id: int, telemetry: Telemetry, *, observed_at: datetime) -> AntennaPositionSample \| None` | Persiste amostra quando há mudança significativa. |
+| `PositionHistoryService` | `async list_positions(antenna_id: int, start: datetime, end: datetime, *, offset: int=0, limit: int=100) -> list[AntennaPositionSample]`<br>`async latest_position(antenna_id: int, *, before: datetime \| None=None) -> AntennaPositionSample \| None` | Consulta posições por intervalo e a última amostra, opcionalmente até `before`. |
 | `FaultHistoryService` | `async list_faults(antenna_id: int, offset: int, limit: int) -> tuple[list[AntennaFault], int]` | Consulta o histórico de falhas. |
 
 ## Funções e regras
 
 | Função | Contrato | Finalidade |
 | --- | --- | --- |
-| `project_antenna_state` | `project_antenna_state(antenna: Antenna, observation: Observation \| None, *, is_fresh: bool) -> AntennaState` | Combina cadastro, observação e frescor em uma projeção de estado. |
 | `fault_observations` | `fault_observations(telemetry: Telemetry) -> tuple[FaultObservation, ...]` | Interpreta os flags do controlador/eixos como evidências de falha. |
 | `fault_transitions` | `fault_transitions(previous: frozenset[FaultObservation], current: frozenset[FaultObservation]) -> tuple[FaultTransition, ...]` | Calcula aberturas e encerramentos entre dois conjuntos de falhas. |
-| `attribute_position` | `async attribute_position(db: AsyncSession, antenna_id: int, telemetry: Telemetry) -> UUID \| None` | Associa a amostra ao `follow_trajectory` aberto (em modo de seguimento) ou ao último comando enviado entre movimentos manuais e calibração: o movimento, se o alvo informado pelo controlador corresponder ao dele; a calibração, se a posição lida for a calibrada. Uma trajetória encerrada não explica posições posteriores. |
+| `attribute_position` | `async attribute_position(db: AsyncSession, antenna_id: int, telemetry: Telemetry, *, observed_at: datetime, tolerance: Decimal) -> UUID \| None` | Associa a amostra ao `follow_trajectory` aberto no instante da leitura (em modo de seguimento) ou ao último comando enviado até esse instante entre movimentos manuais e calibração: o movimento, se o alvo informado pelo controlador corresponder ao dele; a calibração, se a posição lida for a calibrada. Uma trajetória encerrada não explica posições posteriores. |
 
 ## Modelos e tipos
 
@@ -154,16 +148,15 @@ classDiagram
 | `ControllerState` | `mode: ControlMode`<br>`trajectory: TrajectoryState`<br>`out_of_sync: bool`<br>`driver_alarm: bool`<br>`limit_switch: bool`<br>`storage_error: bool`<br>`free_trajectory_points: int` | Modo de controle, estado da trajetória, falhas e slots livres. |
 | `AntennaState` | `antenna: Antenna`<br>`telemetry: Telemetry \| None`<br>`active_faults: frozenset[FaultObservation]`<br>`last_observed_at: datetime \| None`<br>`read_started_at: datetime \| None` | Projeção datada do cadastro e da leitura. `telemetry` só existe enquanto a leitura está dentro do frescor. Propriedades: `is_communicating` (há telemetria atual), `is_stale` (houve leitura, mas venceu), `is_moving` (eixo em movimento ou percurso em execução), `is_faulted` (há falha ativa, inclusive da última leitura vencida) e `status`, que combina as quatro: sem comunicação, `unavailable`; com falha, `fault`; em movimento, `busy`; senão, `available`. |
 | `FaultObservation` | `code: FaultCode`<br>`axis: Axis \| None`<br>`observed_position: Decimal \| None`<br>`expected_position: Decimal \| None` | Evidência de falha por código/eixo com posições opcionais. |
-| `AntennaPositionSample` | [Dicionário de `antenna_position_history`](../dados.md#entidade-antenna_position_history) | Amostra histórica persistida; source é derivado das FKs. |
+| `AntennaPositionSample` | [Dicionário de `antenna_position_history`](../dados.md#entidade-antenna_position_history) | Amostra histórica persistida; a origem (`origin`) da resposta é derivada de `command_id`. |
 | `DisplayStatus` | `AntennaStatus \| Literal["blocked"]` | O bloqueio administrativo altera a apresentação sem substituir as dimensões física e de comunicação. |
 ## Organização do código
 
 | Arquivo | Conteúdo |
 | --- | --- |
 | `app/antennas/telemetry/poller.py` | `TelemetryPoller` |
-| `app/antennas/telemetry/ingestion.py` | `TelemetryIngestor` |
-| `app/antennas/telemetry/observations.py` | `ObservationStore`, `project_antenna_state`, `AntennaStatus`, `AntennaState` |
-| `app/antennas/telemetry/status.py` | `AntennaStatusMonitor` |
+| `app/antennas/telemetry/monitor.py` | `TelemetryMonitor` |
+| `app/antennas/telemetry/observations.py` | `ObservationStore`, `AntennaStatus`, `AntennaState` |
 | `app/antennas/faults/service.py` | `FaultMonitor`, `FaultHistoryService` |
 | `app/antennas/history/service.py` | `PositionRecorder`, `PositionHistoryService` |
 | `app/antennas/faults/domain.py` | `fault_observations`, `fault_transitions`, `FaultObservation` |

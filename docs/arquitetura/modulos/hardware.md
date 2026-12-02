@@ -8,18 +8,18 @@ A integração tem duas responsabilidades: traduzir as operações da aplicaçã
 
 ## Transporte e acesso
 
-No backend, a conexão é uma porta serial local ou um socket que transporta os quadros RTU, como no simulador de desenvolvimento.
+No backend, `MODBUS_URL` declara explicitamente o transporte e o enquadramento (*framer*) usados até o conversor Ethernet/RS-485 ou adaptador serial local. Por trás do conversor, os controladores continuam se comunicando por MODBUS-RTU sobre o barramento RS-485 compartilhado.
 
 A configuração atual corresponde aos parâmetros abaixo:
 
 | Elemento | Implementação |
 | --- | --- |
-| Conexão | `MODBUS_URL`: o caminho de um dispositivo serial, padrão `/dev/ttyUSB0`, ou `socket://<ip>:<porta>` do conversor Ethernet/RS-485 que repassa os quadros RTU. No Docker de desenvolvimento, `socket://modbus-simulator:1502` conecta ao simulador pela rede. |
-| Comunicação | Quadros MODBUS-RTU; baud padrão de 115200 para conexão serial e timeout padrão de um segundo. O ambiente de desenvolvimento transporta os quadros RTU sobre TCP; esse formato é diferente de MODBUS-TCP. |
-| Cliente | `AsyncModbusSerialClient` com `retries=0` e `reconnect_delay=0`; o poller aplica recuos no nível da aquisição. |
-| Endereço | `slave_id` do cadastro, entre 1 e 254, passado como `device_id` ao PyModbus. |
+| Conexão | `MODBUS_URL` com um dos três esquemas obrigatórios: `modbus+tcp://<ip>:<porta>` (gateway MODBUS-TCP ↔ RTU), `modbus+rtu://<ip>:<porta>` (RTU sobre TCP em conversor transparente) ou `serial:///<dispositivo>` (adaptador serial local, padrão `serial:///dev/ttyUSB0`). No Docker de desenvolvimento, `modbus+rtu://modbus-simulator:1502` conecta ao simulador pela rede. |
+| Comunicação | `AsyncModbusTcpClient` com `FramerType.SOCKET` (`modbus+tcp://`) ou `FramerType.RTU` (`modbus+rtu://`), e `AsyncModbusSerialClient` com `FramerType.RTU` (`serial:///`). Timeout padrão de um segundo; `MODBUS_BAUD_RATE` (padrão `115200`) aplica-se apenas ao modo serial, pois em modos TCP o baud rate do RS-485 é configurado no conversor. |
+| Cliente | `ModbusBaseClient` sem retry nem reconexão automática (`retries=0`, `reconnect_delay=0`) em todos os modos; o poller aplica recuos no nível da aquisição. |
+| Endereço | `slave_id` do cadastro, entre 1 e 254, passado como `device_id` ao PyModbus (endereço de escravo em RTU ou *Unit ID* do cabeçalho MBAP em MODBUS-TCP). |
 
-O bootstrap cria e compartilha o cliente MODBUS-RTU entre os componentes de controle e monitoramento.
+O bootstrap valida `MODBUS_URL` na partida, instancia o cliente correspondente e compartilha o `ModbusBus` entre os componentes de controle e monitoramento. Mesmo em MODBUS-TCP, o barramento mantém uma transação por vez na fila de prioridades porque o meio físico atrás do conversor continua sendo RS-485 *half-duplex*.
 
 ## Fila e prioridades
 
@@ -49,7 +49,7 @@ Um erro do gateway que garante que nada saiu encerra o comando; os demais deixam
 
 Registradores são as posições de leitura e escrita pelas quais o protocolo expõe os dados do controlador. Os *Input Registers* fornecem o estado, e os *Holding Registers* recebem configuração e comandos. O adaptador converte posições, velocidades e horários entre os valores da aplicação e os formatos definidos na [especificação MODBUS-RTU](../../guilhermo/doc_hardware.md).
 
-No código, `ModbusAntennaGateway` implementa o contrato `AntennaGateway` e usa `ModbusBus` para acessar o cliente `AsyncModbusSerialClient`. Cada chamada recebe o `slave_id` cadastrado para selecionar o controlador. O pacote `aurora_protocol/` concentra formatos, registradores, comandos e flags e é compartilhado com o simulador. Os testes de protocolo verificam a codificação e a interpretação dos valores.
+No código, `ModbusAntennaGateway` implementa o contrato `AntennaGateway` e usa `ModbusBus` para acessar o cliente `ModbusBaseClient` (`AsyncModbusTcpClient` ou `AsyncModbusSerialClient`). Cada chamada recebe o `slave_id` cadastrado para selecionar o controlador. O pacote `aurora_protocol/` concentra formatos, registradores, comandos e flags e é compartilhado com o simulador. Os testes de protocolo verificam a codificação e a interpretação dos valores.
 
 As operações seguem estas regras:
 
@@ -113,7 +113,8 @@ classDiagram
 
 | Função | Contrato | Finalidade |
 | --- | --- | --- |
-| `serial_client` | `serial_client(*, port: str, baud_rate: int, timeout_seconds: float) -> AsyncModbusSerialClient` | Configura o cliente RTU serial sem retry ou reconexão automática. |
+| `tcp_client` | `tcp_client(*, host: str, port: int, framer: Literal["tcp", "rtu"], timeout_seconds: float) -> AsyncModbusTcpClient` | Configura o cliente TCP (MODBUS-TCP ou RTU sobre TCP) sem retry ou reconexão automática. |
+| `serial_client` | `serial_client(*, device: str, baud_rate: int, timeout_seconds: float) -> AsyncModbusSerialClient` | Configura o cliente RTU serial sem retry ou reconexão automática. |
 | `encode_command` | `encode_command(command: Command) -> list[int]` | Serializa a operação e preenche o bloco de nove palavras. |
 | `decode_command` | `decode_command(words: Sequence[int]) -> Command` | Valida e interpreta um bloco de comando. |
 | `_milliseconds` | `_milliseconds(instant: datetime) -> int` | Converte um datetime com fuso em epoch UTC em milissegundos. |
@@ -138,7 +139,7 @@ classDiagram
 | --- | --- |
 | `app/antennas/hardware/port.py` | `AntennaGateway` |
 | `app/antennas/hardware/modbus.py` | `ModbusAntennaGateway`, `_milliseconds` |
-| `app/antennas/hardware/bus.py` | `ModbusBus`, `serial_client`, `BusPriority` |
+| `app/antennas/hardware/bus.py` | `ModbusBus`, `tcp_client`, `serial_client`, `BusPriority` |
 | `aurora_protocol/commands.py` | `encode_command`, `decode_command`, `AppendTrajectoryPoint` |
 | `app/antennas/domain.py` | `Telemetry`, `Configuration`, `TrajectoryPoint`, `AxisSelection` |
 | `aurora_protocol/formats.py` | `FixedPoint` |

@@ -12,7 +12,7 @@ As condições são atualizadas a cada dez minutos por padrão e consideradas de
 
 Se uma atualização falhar, o serviço preserva a observação anterior e informa a falha. Quando ainda não houve uma aquisição bem-sucedida, a consulta retorna indisponibilidade. Esse comportamento permite distinguir dados antigos de ausência de dados.
 
-No código, `reference_location()` obtém a referência, `refresh()` consulta o Open-Meteo e `current()` reúne a observação e os indicadores de validade (`is_stale`) e falha de atualização (`refresh_failed`). A rota `GET /weather/current` exige autenticação. O serviço mantém uma observação para a rede na memória do processo.
+No código, `reference_weather_location()` obtém a referência, `refresh()` consulta o Open-Meteo e `current()` reúne a observação e os indicadores de validade (`is_stale`) e falha de atualização (`refresh_failed`). A rota `GET /weather/current` exige autenticação. O serviço mantém uma observação para a rede na memória do processo.
 
 ## Persistência e ciclo de vida
 
@@ -71,7 +71,7 @@ classDiagram
 
 | Função | Contrato | Finalidade |
 | --- | --- | --- |
-| `reference_location` | `reference_location(antennas: Sequence[Antenna]) -> WeatherLocation` | Usa a localização da primeira antena recebida, na ordem por nome de `AntennaRepository.list_all()`, como referência meteorológica da estação. |
+| `reference_weather_location` | `async reference_weather_location(db: AsyncSession) -> WeatherLocation` | Usa a localização da primeira antena de `AntennaRepository.list_all()`, ordenada por nome e identificador, como referência meteorológica da estação; sem antena, levanta `WeatherLocationUnavailableError`. Fica em `app/bootstrap/runtime.py` e é passada ao `WeatherService` como `load_location`. |
 | `condition_from_code` | `condition_from_code(code: int \| None) -> WeatherCondition` | Traduz código meteorológico para a condição de domínio. |
 
 ## Modelos e tipos
@@ -87,7 +87,8 @@ classDiagram
 
 | Arquivo | Conteúdo |
 | --- | --- |
-| `app/weather/service.py` | `WeatherService`, `CurrentWeather`, `reference_location` |
+| `app/weather/service.py` | `WeatherService`, `CurrentWeather` |
+| `app/bootstrap/runtime.py` | `reference_weather_location` |
 | `app/weather/provider.py` | `WeatherProvider`, `OpenMeteoWeatherProvider`, `WeatherObservation`, `condition_from_code`, `WeatherLocation`, `WeatherCondition` |
 | `app/weather/router.py` | Rotas HTTP, autorização, contratos de resposta e códigos de erro. |
 | `app/weather/dependencies.py` | Construção dos serviços e injeção das dependências FastAPI. |

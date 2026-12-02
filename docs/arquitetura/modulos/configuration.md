@@ -121,6 +121,6 @@ Os valores usados na consulta e na escrita são representados pelos tipos abaixo
 ## Onde alterar o código
 
 - **Admissão e validação:** `app/antennas/configuration/service.py` coordena leitura, sonda e alteração; `schemas.py` define a entrada HTTP. As regras da configuração completa ficam em `check_configuration`, em `app/antennas/domain.py`.
-- **Cache:** `app/antennas/configuration/cache.py` controla validade e invalidação. A montagem da instância fica em `app/antennas/runtime.py`.
+- **Cache:** `app/antennas/cache.py` controla validade e invalidação. A montagem da instância fica em `app/antennas/runtime.py`.
 - **Execução e confirmação:** `app/antennas/commands/handler.py` escreve e relê os parâmetros. O [módulo de comandos](commands.md) explica a persistência e o ciclo de vida do pedido.
 - **Tradução do protocolo:** `app/antennas/hardware/modbus.py` converte a configuração para os registradores. Consulte [hardware e barramento MODBUS](hardware.md) antes de alterar essa fronteira.

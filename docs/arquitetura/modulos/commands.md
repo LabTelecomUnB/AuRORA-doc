@@ -19,7 +19,7 @@ A identificação de um pedido também permite tratar repetições do cliente. A
 
 Na admissão, o alvo é validado antes do lock do cadastro; idempotência, estado e exclusividade são revalidados sob o lock antes da gravação. O ajuste de relógio (`set_clock`) dispensa a leitura do estado físico, mas segue essa coordenação.
 
-No código, `CommandService` recebe e registra os pedidos; `CommandRunner` mantém o laço por antena; `CommandHandler` executa cada passo. O rastreamento usa esse mesmo caminho por meio de `follow_trajectory`. Os índices do banco protegem a exclusividade e a chave de idempotência mesmo com pedidos concorrentes.
+No código, `CommandService` recebe e registra os pedidos; `CommandRunner` mantém o laço por antena; `CommandHandler` executa cada passo. Os comandos abertos são lidos do banco a cada passo, sem cópia em memória entre um passo e outro. O rastreamento usa esse mesmo caminho por meio de `follow_trajectory`. Os índices do banco protegem a exclusividade e a chave de idempotência mesmo com pedidos concorrentes.
 
 ## Confirmação por leitura
 
@@ -38,7 +38,7 @@ A evidência de conclusão depende da operação:
 
 | Comando | Confirmado quando |
 | --- | --- |
-| Movimento | Os eixos estão parados no alvo, dentro de `MOTION_POSITION_TOLERANCE_DEGREES`, e a antena não está em falha. O prazo de movimento e a falta de avanço são avaliados por `MOTION_STALL_SECONDS` e pelas regras de interrupção. |
+| Movimento | Os eixos estão parados no alvo, dentro de `MOTION_POSITION_TOLERANCE_DEGREES`, e a antena não está em falha. O prazo é o tempo de percurso estimado mais `MOTION_TRAVEL_MARGIN_SECONDS`; a falta de avanço é avaliada por `MOTION_STALL_SECONDS`. |
 | Habilitar, desabilitar ou resetar motores | A leitura mostra a habilitação esperada; no reset, o alarme de driver também precisa estar desativado. |
 | Calibração | A posição lida corresponde à posição informada. |
 | Relógio | O relógio do controlador corresponde ao instante enviado mais o tempo decorrido, dentro do desvio permitido. Sem instante solicitado, envia o valor de `sent_at`. |
@@ -118,7 +118,7 @@ classDiagram
         <<service>>
         +submit(antenna_id, request, requested_by, idempotency_key, audit_event) tuple
         +stop(antenna_id, mode, requested_by, idempotency_key) tuple
-        +announce(antenna) None
+        +lock_antenna(antenna_id) LockedAntennaScope
     }
     class CommandRunner {
         <<worker>>
@@ -127,7 +127,7 @@ classDiagram
     }
     class CommandHandler {
         <<service>>
-        +advance(antenna_id) bool
+        +advance(antenna_id) AdvanceResult
     }
     class CommandValidator {
         <<service>>
@@ -157,9 +157,9 @@ classDiagram
 
 | Componente | Contrato público | Responsabilidade |
 | --- | --- | --- |
-| `CommandService` | `async submit(antenna_id: int, request: CommandRequest, requested_by: User \| None, idempotency_key: str \| None=None, *, audit_event: AuditEvent \| None=None) -> tuple[AntennaCommand, bool]`<br>`async submit_locked(antenna: Antenna, request: CommandRequest, requested_by: User \| None, *, target: Target \| None=None, idempotency_key: str \| None=None, audit_event: AuditEvent \| None=None) -> AntennaCommand`<br>`async stop(antenna_id: int, *, mode: StopMode, requested_by: User \| None, idempotency_key: str \| None=None) -> tuple[AntennaCommand, bool]`<br>`async get_command(...)`, `list_commands(...)`, `last_movement(...)`, `last_calibration(...)`<br>`announce(antenna: Antenna) -> None` | Admissão, idempotência, STOP e consultas. `submit_locked` serve a quem já segura o lock da antena, como o scheduler do tracking; o chamador confirma a transação e anuncia a mudança. |
-| `CommandRunner` | `notify(antenna_id: int) -> None`<br>`async run(stop: asyncio.Event) -> None` | Um laço por antena. Acorda por notificação (nova leitura, novo comando) ou a cada `RECHECK_SECONDS` (um segundo). |
-| `CommandHandler` | `async advance(antenna_id: int) -> bool` | Um passo: trava a antena e os comandos abertos, decide, grava e escreve. Devolve se deve rodar de novo já, sem esperar leitura. |
+| `CommandService` | `async submit(antenna_id: int, request: CommandRequest, requested_by: User \| None, idempotency_key: str \| None=None, *, audit_event: AuditEvent \| None=None) -> tuple[AntennaCommand, bool]`<br>`lock_antenna(antenna_id: int) -> AsyncContextManager[LockedAntennaScope]`<br>`async stop(antenna_id: int, *, mode: StopMode, requested_by: User \| None, idempotency_key: str \| None=None) -> tuple[AntennaCommand, bool]`<br>`async get_command(...)`, `list_commands(...)`, `last_movement(...)`, `last_calibration(...)` | Admissão, idempotência, STOP e consultas. `lock_antenna` abre a transação que segura o lock da antena e serve também ao bloqueio e ao rastreamento; a mudança é anunciada depois do commit. |
+| `CommandRunner` | `notify(antenna_id: int) -> None`<br>`async run(stop: asyncio.Event) -> None` | Um laço por antena. Acorda por notificação (nova leitura, novo comando) ou a cada `RECHECK_SECONDS` (um segundo). No mesmo intervalo, procura no banco comandos abertos cuja notificação tenha se perdido. |
+| `CommandHandler` | `async advance(antenna_id: int) -> AdvanceResult` | Um passo: trava a antena e os comandos abertos, decide, grava e escreve. Devolve `progressed` (roda de novo já, sem esperar leitura), `waiting` (aguarda leitura, pedido ou prazo) ou `idle` (sem comando aberto). |
 | `CommandValidator` | `async target(antenna: Antenna, request: Motion) -> Target` | Calcula o alvo absoluto e verifica limites e motores. |
 | `CommandRepository` | `list_open(antenna_id: int \| None=None, *, lock: bool=False)` e consultas | Consultas, travas e chaves de idempotência. |
 | `AntennaCommand` | `send`, `finish`, `abort`, `end_by_stop` | Ciclo de vida, progresso da trajetória, prazos e resultado. |
@@ -174,14 +174,15 @@ Em `AntennaCommand`, a propriedade `is_open` indica se o comando ainda não foi 
 | `check_admission(state, kind)` | `policies.py` | Converte a recusa de `admission_refusal` no erro da API. |
 | `confirmed(command, state, *, tolerance)` | `policies.py` | Diz se uma leitura iniciada depois de `written_at` confirma o comando. |
 | `at_rest(telemetry)` | `policies.py` | Confirmação do STOP: parado, motores desabilitados, lista vazia. |
-| `failure_reason(error)`, `may_have_been_sent(error)` | `policies.py` | Classificam a falha do barramento. |
+| `failure_reason(error)` | `policies.py` | Converte a falha do barramento no motivo de encerramento do comando. |
+| `may_have_been_sent(error)` | `app/antennas/hardware/errors.py` | Diz se a escrita pode ter chegado ao controlador. |
 | `confirmation_deadline(...)` | `policies.py` | Prazo: percurso mais folga para movimento; folga fixa para os demais. |
 | `next_step`, `stop_step`, `trajectory_step` | `steps.py` | Decidem o próximo passo: `Wait`, `Send`, `Finish` ou `Abort`. |
 | `required_slots(...)` | `steps.py` | Pontos que precisam caber na lista antes de iniciar a trajetória. |
-| `request_stop(db, audit, antenna_id, ...)` | `service.py` | Único caminho que cria um STOP; cancela a fila e substitui o STOP aberto. |
+| `write_stop(db, antenna_id, *, mode, replace, ...)` | `service.py` | Único lugar que grava um STOP; cancela a fila e, com `replace=True` (operador), substitui o STOP aberto; sem `replace`, mantém o aberto. |
 | `execute_command(gateway, slave_id, command)` | `handler.py` | Traduz o pedido tipado nas chamadas do gateway. |
 | `recover_commands(session_factory)` | `recovery.py` | Reinício: nada é retomado. |
-| `stop_on_shutdown(session_factory, gateway, state)` | `recovery.py` | Encerramento: STOP registrado e frenagem imediata do que pode estar em movimento. |
+| `stop_on_shutdown(session_factory, gateway, state)` | `recovery.py` | Encerramento: STOP registrado e, antes de o barramento fechar, frenagem suave e limpeza da trajetória do que pode estar em movimento. |
 | `last_calibration(db, antenna_id)` | `calibration.py` | Última calibração e necessidade de refazê-la após alarme. |
 | `needs_calibration(session_factory, antenna_id)` | `calibration.py` | Necessidade de calibração, consultada pelas verificações do rastreamento. |
 
@@ -200,11 +201,11 @@ As decisões do executor são representadas pelos valores abaixo. Eles correspon
 
 | Arquivo | Conteúdo |
 | --- | --- |
-| `app/antennas/commands/service.py` | `CommandService`, `request_stop` |
+| `app/antennas/commands/service.py` | `CommandService`, `LockedAntennaScope`, `write_stop` |
 | `app/antennas/commands/runner.py` | `CommandRunner` |
-| `app/antennas/commands/handler.py` | `CommandHandler`, `execute_command` |
+| `app/antennas/commands/handler.py` | `CommandHandler`, `AdvanceResult`, `execute_command` |
 | `app/antennas/commands/steps.py` | `Step`, `ExecutionLimits`, `next_step`, `stop_step`, `trajectory_step`, `required_slots` |
-| `app/antennas/commands/policies.py` | `admission_refusal`, `check_admission`, `confirmed`, `at_rest`, `failure_reason`, `may_have_been_sent`, `confirmation_deadline` |
+| `app/antennas/commands/policies.py` | `admission_refusal`, `check_admission`, `confirmed`, `at_rest`, `failure_reason`, `confirmation_deadline` |
 | `app/antennas/commands/validator.py` | `CommandValidator` |
 | `app/antennas/commands/repository.py` | `CommandRepository` |
 | `app/antennas/commands/models.py` | `AntennaCommand`, `CommandType`, `CommandStatus`, `CommandEndReason` |

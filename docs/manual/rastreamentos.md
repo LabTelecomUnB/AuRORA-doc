@@ -37,9 +37,9 @@ Algumas condições impedem reservar a passagem; outras permitem agendar, mas pr
 
 *Leia a causa de cada item; uma passagem permitida para agendamento ainda pode exigir preparação da antena.*
 
-Uma calibração pendente, relógio defasado, falha, indisponibilidade de comunicação ou outra operação em andamento podem permitir a reserva, mas precisam estar resolvidos para o início. A calibração e o ajuste do relógio são [operações administrativas](configuracao-controlador.md).
+Uma calibração pendente, relógio defasado, falha, indisponibilidade de comunicação, buffer de trajetória sem espaço ou outra operação em andamento podem permitir a reserva, mas precisam estar resolvidos para o início. A calibração e o ajuste do relógio são [operações administrativas](configuracao-controlador.md).
 
-Bloqueio da antena, conflito de horário, dados orbitais desatualizados, passagem fora do alcance de apontamento ou pouca antecedência podem impedir o agendamento. Siga a causa exibida pela interface; trocar a antena ou a passagem exige uma nova revisão.
+Bloqueio da antena, conflito de horário, dados orbitais desatualizados, passagem fora do alcance de apontamento, passagem que exige mais velocidade do que a antena alcança ou pouca antecedência podem impedir o agendamento. Siga a causa exibida pela interface; trocar a antena ou a passagem exige uma nova revisão.
 
 > **Pronto para agendar** indica que a reserva é permitida. Confira também os avisos dos itens. O sistema verifica novamente o estado da antena antes da passagem; todas as pendências precisam estar resolvidas para iniciar.
 

@@ -45,7 +45,7 @@ classDiagram
     class UserService {
         <<service>>
         +create_user(name, email, password_raw, role, actor) User
-        +update_user(user_id, current_user, update_data) User
+        +update_user(user_id, current_user, name, email, role, is_active) User
     }
     class UserRepository {
         <<repository>>
@@ -75,7 +75,7 @@ classDiagram
 
 | Componente | Contrato público | Responsabilidade |
 | --- | --- | --- |
-| `UserService` | `async get_user(user_id: int) -> User`<br>`async list_users(criteria: UserQuery) -> tuple[list[User], int]`<br>`async create_user(name: str, email: str, password_raw: str, role: UserRole, actor: User) -> User`<br>`async update_user(user_id: int, current_user: User, update_data: UserUpdate) -> User`<br>`async delete_user(user_id: int, current_user: User) -> None` | Consulta, cria, altera e exclui contas com regras administrativas. |
+| `UserService` | `async get_user(user_id: int) -> User`<br>`async list_users(criteria: UserQuery) -> tuple[list[User], int]`<br>`async create_user(name: str, email: str, password_raw: str, role: UserRole, actor: User) -> User`<br>`async update_user(user_id: int, current_user: User, *, name: str \| None=None, email: str \| None=None, role: UserRole \| None=None, is_active: bool \| None=None) -> User`<br>`async delete_user(user_id: int, current_user: User) -> None` | Consulta, cria, altera e exclui contas com regras administrativas. |
 | `UserRepository` | `async get(user_id: int, *, lock: bool=False) -> User \| None`<br>`async list_by_ids(user_ids: set[int]) -> list[User]`<br>`async find_by_email(email: str) -> User \| None`<br>`async list_all(criteria: UserQuery) -> tuple[list[User], int]`<br>`async add(user: User) -> User`<br>`async delete(user: User) -> None`<br>`async lock_and_count_active_admins() -> int` | Consulta contas, protege o último administrador e persiste alterações. |
 
 ### Dependências

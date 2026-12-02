@@ -28,7 +28,7 @@ A fonte da verdade é o componente consultado para determinar o valor atual de u
 | Busca SATCAT | CelesTrak; cache Redis | Validade por busca conforme [dados orbitais](modulos/satellites.md#regras-operacionais). |
 | Sessões e tokens | Redis | Prazos, consumo e revogação; perda dos registros exige novo login/token. |
 | Clima | Open-Meteo; memória do processo | Uma localização de referência para a rede; validade e falha de atualização explícitas. |
-| Notificações SSE | `AntennaEventBroker` e filas em memória | Snapshot em cada conexão; sem armazenamento durável ou replay por ID. |
+| Notificações SSE | `EventBroker` e filas em memória | Snapshot em cada conexão; sem armazenamento durável ou replay por ID. |
 | Auditoria | `audit_events` | Ações e tentativas; sem expurgo na tarefa de retenção implementada. |
 
 Para limitar o volume dos históricos sujeitos a expurgo, a tarefa de retenção roda diariamente, em lotes de 1.000 por padrão, e registra as contagens no log. Os prazos são configuráveis em `Settings`; o tamanho do lote é a constante `BATCH_SIZE` de `app/bootstrap/retention.py`. A aplicação não mantém um registro SQL de cada ponto calculado/enviado nem exportação geral dos históricos por uma API própria.
@@ -286,7 +286,7 @@ Comandos referenciados não podem ser apagados.
 
 ### Entidade: `tracking_sessions`
 
-**Descrição:** Guarda o agendamento e o plano das sessões de rastreamento. Depois do início, o progresso e o resultado ficam no comando apontado por `command_id`.
+**Descrição:** Guarda o agendamento e o plano das sessões de rastreamento. Depois do início, o progresso fica no comando apontado por `command_id`, cujo fim define o estado final da sessão.
 
 | Atributo | Propriedades do atributo | Tipo de dado | Tamanho | Descrição |
 | --- | --- | --- | --- | --- |
@@ -298,11 +298,11 @@ Comandos referenciados não podem ser apagados.
 | `status` | Obrigatório | VARCHAR | 9 | Estado do rastreamento. |
 | `window_start` | Obrigatório | TIMESTAMPTZ | — | Início da janela planejada. |
 | `window_end` | Obrigatório | TIMESTAMPTZ | — | Fim da janela, obrigatoriamente posterior ao início. |
-| `trajectory` | Obrigatório | JSONB | — | Pontos planejados no agendamento (`instant`, `azimuth`, `elevation`, no formato dos pontos de `follow_trajectory`). Depois do início, os pontos executados, recalculados na preparação, vêm do comando. |
-| `command_id` | Chave estrangeira; única; obrigatória se `status = 'started'` | UUID | — | Comando `follow_trajectory` que executa a passagem; referencia `antenna_commands.id`. |
-| `failure_code` | Condicional: obrigatório se, e só se, `status = 'failed'` | VARCHAR | 24 | Por que a sessão não começou. |
+| `trajectory` | Obrigatório | JSONB | — | Pontos planejados no agendamento (`instant`, `azimuth`, `elevation`, no formato dos pontos de `follow_trajectory`). Fica vazio depois do início: os pontos executados, recalculados na preparação, estão no comando. |
+| `command_id` | Chave estrangeira; única; obrigatória em `started` e `completed` | UUID | — | Comando `follow_trajectory` que executa a passagem; referencia `antenna_commands.id`. |
+| `failure_code` | Condicional: obrigatório se, e só se, `status = 'failed'` sem comando | VARCHAR | 24 | Por que a sessão não começou. |
 | `created_at` | Obrigatório | TIMESTAMPTZ | — | Data de criação. |
-| `finished_at` | Opcional; exigido em `cancelled` e `failed` | TIMESTAMPTZ | — | Encerramento da sessão antes do início. |
+| `finished_at` | Opcional; exigido em `completed`, `cancelled` e `failed` | TIMESTAMPTZ | — | Encerramento da sessão. |
 
 Para uma mesma antena, janelas de sessões `scheduled` e `started` não podem se sobrepor.
 
@@ -340,7 +340,7 @@ Os campos abaixo são armazenados como `VARCHAR` do tamanho do maior valor, e um
 | `antenna_faults.code` | `motor_alarm`, `travel_limit`, `storage_error`, `trajectory_failed`, `trajectory_out_of_sync`, `driver_alarm`, `minimum_limit`, `maximum_limit`, `out_of_sync`, `communication_lost` |
 | `antenna_faults.axis` | `azimuth`, `elevation` |
 | `orbital_requests.outcome` | `pending`, `downloaded`, `no_data`, `failed`, `unreachable` |
-| `tracking_sessions.status` | `scheduled`, `started`, `cancelled`, `failed` |
+| `tracking_sessions.status` | `scheduled`, `started`, `completed`, `cancelled`, `failed` |
 | `tracking_sessions.failure_code` | `preflight_rejected`, `orbital_data_unavailable`, `antenna_busy` |
 | `audit_events.actor_type` | `user`, `system`, `anonymous` |
 | `audit_events.result` | `success`, `failed`, `denied` |
@@ -356,12 +356,12 @@ Os campos abaixo são armazenados como `VARCHAR` do tamanho do maior valor, e um
 | `antenna_position_history` | Índice por antena e data observada. |
 | `satellites` | NORAD único, índice por nome e CHECK que exige GP, época e aquisição preenchidos ou vazios juntos. |
 | `orbital_requests` | Detalhe preenchido exatamente em `failed`/`unreachable`; índices por satélite/data e data de requisição. A FK para satélite usa CASCADE. |
-| `tracking_sessions` | Janela com fim posterior ao início; exclusão GiST de janelas sobrepostas para `scheduled` e `started`; `command_id` único e presente só em `started`; coerência de status e encerramento; `failure_code` presente só em `failed`. |
+| `tracking_sessions` | Janela com fim posterior ao início; exclusão GiST de janelas sobrepostas para `scheduled` e `started`; `command_id` único, obrigatório em `started` e `completed` e ausente em `scheduled`; coerência de status e encerramento; `failure_code` presente só em `failed` sem comando. |
 | `audit_events` | Índices por instante, recurso, ator, ação e request ID. IDs de ator e recurso são textuais e não possuem FK. |
 
-As FKs de comandos, rastreamentos, posições, falhas e bloqueios usam RESTRICT quando declaradas assim nos modelos. Os casos de uso controlam os commits por `transaction()`; repositórios acrescentam ou atualizam os objetos na sessão recebida. A exclusão temporal de tracking usa `btree_gist`, instalada pela migração.
+As FKs de comandos, rastreamentos, posições, falhas e bloqueios usam RESTRICT quando declaradas assim nos modelos. Cada caso de uso abre sua unidade de trabalho com `session_factory.begin()`, que faz commit na saída e rollback em erro; ler fora dela é erro (`autobegin=False`); repositórios acrescentam ou atualizam os objetos na sessão recebida. A exclusão temporal de tracking usa `btree_gist`, instalada pela migração.
 
-`TrackingSession.trajectory` persiste como JSONB os pontos planejados no agendamento. Ao iniciar, o agendador recalcula a trajetória com os elementos orbitais atuais, ajusta o azimute à faixa do controlador e grava esses pontos nos parâmetros do comando `follow_trajectory`, que guarda o progresso em `points_sent`. A coluna `trajectory` não é atualizada nesse momento; a sessão passa a expor os pontos do comando, e `orbital_epoch` recebe a época usada no novo cálculo, sem uma cópia completa dos inputs científicos. `AuditEvent.event_metadata` é o atributo Python correspondente à coluna SQL `metadata`.
+`TrackingSession.trajectory` persiste como JSONB os pontos planejados no agendamento. Ao iniciar, o agendador recalcula a trajetória com os elementos orbitais atuais, ajusta o azimute à faixa do controlador e grava esses pontos nos parâmetros do comando `follow_trajectory`, que guarda o progresso em `points_sent`. A coluna `trajectory` é esvaziada nesse momento; a sessão passa a expor os pontos do comando, e `orbital_epoch` recebe a época usada no novo cálculo, sem uma cópia completa dos inputs científicos. `AuditEvent.event_metadata` é o atributo Python correspondente à coluna SQL `metadata`.
 
 ## Referências no código
 

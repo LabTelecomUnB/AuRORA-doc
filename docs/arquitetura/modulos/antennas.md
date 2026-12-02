@@ -20,7 +20,7 @@ O bloqueio impede que novos comandos sejam admitidos para a antena e registra o 
 
 O registro do bloqueio e a solicitação de parada pertencem à mesma transação, protegida pelo lock do cadastro da antena. A parada física é confirmada depois, pela leitura do controlador. O bloqueio permanece até uma liberação administrativa.
 
-Na implementação, `block()` grava o bloqueio, chama `request_stop()` quando necessário e devolve `stop_command_id`. Após o commit, publica o estado e chama `CommandService.announce()`, que acorda o laço da antena. Um comando pendente que move a antena já foi cancelado pelo STOP (`superseded`); os demais pendentes são cancelados pelo laço com `antenna_blocked`. O bloqueio atual usa `blocked_reason`, `blocked_by_user_id` e `blocked_at`; `is_blocked` é calculado pela presença do motivo. A auditoria mantém o histórico dessas alterações.
+Na implementação, `block()` grava o bloqueio, chama `LockedAntennaScope.stop()` quando necessário e devolve `stop_command_id`. Após o commit, publica o bloqueio e acorda o laço da antena. Um comando pendente que move a antena já foi cancelado pelo STOP (`superseded`); os demais pendentes são cancelados pelo laço com `antenna_blocked`. O bloqueio atual usa `blocked_reason`, `blocked_by_user_id` e `blocked_at`; `is_blocked` é calculado pela presença do motivo. A auditoria mantém o histórico dessas alterações.
 
 ## Máquina de estados
 
@@ -60,9 +60,6 @@ classDiagram
         <<service>>
         +list_antennas(filters) tuple
         +create_antenna(data, actor) Antenna
-    }
-    class AntennaBlockService {
-        <<service>>
         +block(antenna_id, reason, actor) BlockAdmission
         +unblock(antenna_id, actor) Antenna
     }
@@ -85,15 +82,13 @@ classDiagram
     }
     class CommandService {
         <<external>>
-        +announce(antenna) None
+        +lock_antenna(antenna_id) LockedAntennaScope
     }
     AntennaService ..> AntennaRepository
     AntennaService ..> ObservationStore
-    AntennaService ..> CommandRepository
+    AntennaService ..> CommandService
+    CommandService ..> CommandRepository
     AntennaRepository --> Antenna
-    AntennaBlockService ..> AntennaRepository
-    AntennaBlockService ..> CommandService
-    AntennaBlockService ..> CommandRepository
 ```
 
 </div>
@@ -102,8 +97,7 @@ classDiagram
 
 | Componente | Contrato público | Responsabilidade |
 | --- | --- | --- |
-| `AntennaService` | `async get_antenna(antenna_id: int) -> Antenna`<br>`async list_antennas(filters: AntennaFilters) -> tuple[list[AntennaState], int]`<br>`async create_antenna(data: AntennaCreate, actor: User) -> Antenna`<br>`async update_antenna(antenna_id: int, data: AntennaUpdate, actor: User) -> Antenna` | Consulta, cadastra e atualiza antenas; pagina e filtra estados. |
-| `AntennaBlockService` | `async block(antenna_id: int, reason: str, actor: User) -> BlockAdmission`<br>`async unblock(antenna_id: int, actor: User) -> Antenna`<br>`async active_block(antenna_id: int) -> tuple[Antenna, User \| None] \| None` | Bloqueia, desbloqueia e consulta o bloqueio; solicita STOP quando há operação que move a antena. |
+| `AntennaService` | `async get_antenna(antenna_id: int) -> Antenna`<br>`async list_antennas(filters: AntennaFilters) -> tuple[list[AntennaState], int]`<br>`async create_antenna(data: AntennaCreate, actor: User) -> Antenna`<br>`async update_antenna(antenna_id: int, data: AntennaUpdate, actor: User) -> Antenna`<br>`async block(antenna_id: int, reason: str, actor: User) -> BlockAdmission`<br>`async unblock(antenna_id: int, actor: User) -> Antenna`<br>`async active_block(antenna_id: int) -> tuple[Antenna, User \| None] \| None` | Consulta, cadastra e atualiza antenas; pagina e filtra estados; bloqueia, desbloqueia e consulta o bloqueio; solicita STOP quando há operação que move a antena. |
 | `AntennaRepository` | `async get(antenna_id: int, *, lock: bool=False) -> Antenna \| None`<br>`async find_by_slave_id(slave_id: int) -> Antenna \| None`<br>`async list_all(criteria: AntennaQuery \| None=None) -> list[Antenna]`<br>`async add(antenna: Antenna) -> None`<br>`async find_blocker(antenna: Antenna) -> User \| None` | Persistência do cadastro. |
 | `Antenna` | `is_blocked: bool` | Entidade SQLAlchemy; is_blocked é propriedade derivada. |
 
@@ -113,8 +107,8 @@ classDiagram
 | --- | --- |
 | [`ObservationStore`](telemetry.md#classes-e-contratos) | Fornece a projeção atual do estado. |
 | [`CommandRepository`](commands.md#classes-e-contratos) | Lista os comandos abertos: mudança de local com trajetória aberta e bloqueio de antena em movimento. |
-| [`request_stop`](commands.md#funcoes-e-regras) | Cria o STOP associado ao bloqueio, na mesma transação. |
-| [`CommandService`](commands.md#classes-e-contratos) | Anuncia a mudança ao laço da antena depois do commit. |
+| [`write_stop`](commands.md#funcoes-e-regras) | Grava o STOP associado ao bloqueio, na mesma transação. |
+| [`CommandService`](commands.md#classes-e-contratos) | Trava a antena e anuncia a mudança ao laço depois do commit. |
 
 ## Funções e regras
 
@@ -136,8 +130,7 @@ classDiagram
 
 | Arquivo | Conteúdo |
 | --- | --- |
-| `app/antennas/service.py` | `AntennaService` |
-| `app/antennas/blocks/service.py` | `AntennaBlockService`, `BlockAdmission` |
+| `app/antennas/service.py` | `AntennaService`, `BlockAdmission` |
 | `app/antennas/repository.py` | `AntennaRepository` |
 | `app/antennas/models.py` | `Antenna` |
 | `app/antennas/telemetry/observations.py` | `ObservationStore` |
@@ -145,6 +138,5 @@ classDiagram
 | `app/antennas/audit.py` | `antenna_snapshot`, `block_snapshot` |
 | `app/antennas/schemas.py` | `AntennaCreate`, `AntennaUpdate` |
 | `app/antennas/router.py` | Rotas HTTP, autorização, contratos de resposta e códigos de erro. |
-| `app/antennas/blocks/router.py` | Rotas HTTP, autorização, contratos de resposta e códigos de erro. |
 
 [Comandos e coordenação](commands.md), [telemetria](telemetry.md) e [tempo real](realtime.md).

@@ -87,14 +87,14 @@ flowchart TB
     tracking --> audit
     satellites --> audit
     antennas --> audit
-    weather["Meteorologia"] --> antennas
+    weather["Meteorologia"] -.->|via bootstrap| antennas
 ```
 
 A autenticação consulta as contas para verificar quem pode acessar o sistema. A gestão de usuários, por sua vez, encerra sessões quando uma conta é desativada ou removida. Por isso, esses dois módulos utilizam funcionalidades um do outro.
 
-O diagrama omite as dependências comuns a todos os módulos: as rotas usam a autorização de `auth`, e os registros que guardam um solicitante, como comandos, sessões de rastreamento e bloqueios, referenciam `users`. A auditoria também consulta `users` para exibir o nome dos responsáveis. O teste de arquitetura permite que qualquer módulo dependa de `audit`, `auth` e `users`; entre os demais, só são permitidas as setas do diagrama.
+O diagrama omite as dependências comuns a todos os módulos: as rotas usam a autorização de `auth`, e os registros que guardam um solicitante, como comandos, sessões de rastreamento e bloqueios, referenciam `users`. A auditoria também consulta `users` para exibir o nome dos responsáveis. O teste de arquitetura permite que qualquer módulo dependa de `audit`, `auth`, `realtime` e `users`; entre os demais, só são permitidas as setas contínuas do diagrama, de `tracking` para `antennas` e `satellites`.
 
-O módulo de meteorologia consulta a localização cadastrada das antenas para obter as condições do tempo. A auditoria recebe os registros das ações realizadas pelos demais módulos, reunindo quem realizou cada ação, o recurso envolvido e seu resultado.
+O módulo de meteorologia usa a localização cadastrada das antenas para obter as condições do tempo, mas não importa `antennas`: a composição (`reference_weather_location` em `bootstrap/runtime.py`) lê a antena de referência e entrega a localização ao `WeatherService`. Por isso a seta é tracejada. A auditoria recebe os registros das ações realizadas pelos demais módulos, reunindo quem realizou cada ação, o recurso envolvido e seu resultado.
 
 A [referência dos módulos do backend](modulos/index.md) detalha os componentes de cada área.
 
@@ -112,7 +112,7 @@ O tempo de vida de um recurso determina quem pode compartilhá-lo e quando ele d
 | Rede de antenas | Acesso ao barramento, últimas leituras, cache de configuração e coordenação dos comandos. | `AntennaRuntime` e `ModbusBus`. |
 | Rastreamento | Planejamento, validação e preparação das passagens agendadas. | `TrackingRuntime`. |
 | Operação | Sessão do banco e contexto de auditoria usados para consultar ou alterar registros. | `AsyncSession` e `OperationContext`. |
-| Conexão SSE | Fila de atualizações destinadas àquele navegador. | `AntennaEventSubscription`. |
+| Conexão SSE | Fila de atualizações destinadas àquele navegador. | `EventSubscription`. |
 
 A engine mantém o acesso compartilhado ao banco; cada operação abre sua própria sessão para agrupar consultas e alterações. O acesso ao barramento também é compartilhado, com uma transação MODBUS por vez.
 
@@ -125,6 +125,7 @@ As tarefas em segundo plano acompanham operações que duram mais que uma requis
 | Acesso ao barramento | Atende a fila de transações, priorizando parada, controle e leitura periódica. | `ModbusBus.run` e `watch_bus_task`. |
 | Execução dos comandos | Mantém um laço por antena; novas leituras e pedidos permitem decidir o próximo passo. | `CommandRunner.run`. |
 | Aquisição de telemetria | Consulta os controladores em sequência e avalia se as leituras continuam atuais. | `TelemetryPoller.run`. |
+| Histórico de posições | Grava, fora do caminho da leitura, as posições significativas enfileiradas pelo monitor. | `PositionRecorder.run`. |
 | Preparação de rastreamentos | Seleciona passagens próximas, atualiza o plano e solicita a execução quando as condições permitem. | `TrackingScheduler.run`. |
 | Atualização orbital | Busca elementos orbitais dos satélites com passagens agendadas. | `OrbitalRefreshWorker.run`. |
 | Meteorologia | Atualiza as condições do tempo para a localização de referência da rede. | `WeatherService.run`. |
@@ -144,7 +145,7 @@ Na partida, a aplicação prepara os recursos e avalia o trabalho que ficou aber
 
 Em `bootstrap/runtime.py`, `build_runtime()` monta o `ApplicationRuntime`, que reúne os recursos compartilhados, e `running()` executa essa sequência numa ordem linear de `try/finally`: o encerramento desfaz a partida em ordem inversa, e, se a recuperação falhar, não há STOP de encerramento a enviar. `open_runtime()` combina as duas etapas e é aberto pelo ciclo de vida (*lifespan*) do FastAPI; `create_app()` o recebe como parâmetro, o que permite aos testes de integração fornecer um runtime próprio, sem as tarefas em segundo plano.
 
-Sem o backend, o controlador continuaria o percurso já carregado. Por isso, no encerramento ordenado, depois que as tarefas param e antes de o barramento fechar, cada antena com comando que move recebe um STOP registrado no banco, e as antenas com comunicação recebem frenagem e limpeza da trajetória pelo barramento (`stop_on_shutdown`). Na próxima partida, o STOP aberto continua sendo reenviado até a confirmação. Uma queda abrupta do processo ou do servidor não passa por esse caminho; nesse caso, a parada só sai na partida seguinte. Os [fluxos de operação](fluxos-comandos.md) detalham o acompanhamento dos pedidos e a recuperação.
+Sem o backend, o controlador continuaria o percurso já carregado. Por isso, no encerramento ordenado, depois que as tarefas param e antes de o barramento fechar, cada antena com comando que move recebe um STOP registrado no banco, e as antenas com comunicação recebem frenagem e limpeza da trajetória pelo barramento (`stop_on_shutdown`). Na próxima partida, o STOP aberto continua sendo reenviado até a confirmação. Como esse caminho só começa depois que as conexões HTTP terminam, o servidor cancela em três segundos as que continuarem abertas, como as de SSE, e o Docker espera 30 segundos antes de forçar o fim do processo. Uma queda abrupta do processo ou do servidor não passa por esse caminho; nesse caso, a parada só sai na partida seguinte. Os [fluxos de operação](fluxos-comandos.md) detalham o acompanhamento dos pedidos e a recuperação.
 
 ## Referências por assunto
 
@@ -171,16 +172,15 @@ backend/
             repository.py
             service.py
             runtime.py
-            blocks/
             commands/
             configuration/
             faults/
             hardware/
             history/
-            realtime/
             telemetry/
         tracking/
             passes/
+        realtime/
         satellites/
             orbital/
         weather/
@@ -196,7 +196,7 @@ backend/
     pyproject.toml
 ```
 
-A composição fica em `main.py` e `bootstrap/runtime.py`: o primeiro reúne a API e o lifespan, enquanto o segundo monta e supervisiona os recursos. A engine e o contexto `transaction()` são definidos em `app/persistence/database.py`.
+A composição fica em `main.py` e `bootstrap/runtime.py`: o primeiro reúne a API e o lifespan, enquanto o segundo monta e supervisiona os recursos. A engine e a fábrica de sessões (`session_factory_for`, com `autobegin=False`) são definidas em `app/persistence/database.py`; cada caso de uso abre sua unidade de trabalho com `session_factory.begin()`.
 
 ## Referências
 

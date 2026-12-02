@@ -84,18 +84,20 @@ A sessão é enviada por cookie em cada chamada à API. Quando uma resposta `401
 
 ## Atualização em tempo real
 
-O acompanhamento ao vivo mantém uma conexão SSE aberta para receber mudanças das antenas. Cada evento contém o estado completo da antena, que atualiza as cópias exibidas no detalhe e nas listas. Quando a mudança afeta outros dados, como o histórico de falhas ou a atividade de rastreamento, as consultas correspondentes são invalidadas para obter a informação atualizada.
+O acompanhamento ao vivo mantém uma conexão SSE aberta para receber mudanças das antenas. Os eventos de telemetria, status e comunicação contêm o estado atual da antena, que atualiza as cópias exibidas no detalhe e nas listas. Quando a mudança afeta outros dados, como o histórico de falhas ou a atividade de rastreamento, as consultas correspondentes são invalidadas para obter a informação atualizada.
 
-No código, `useAntennaEvents` abre um `EventSource` em `/antennas/events`, com filtro opcional por `antenna_id`, nas páginas de antenas e de sessão de rastreamento. Os nomes dos eventos indicam quais consultas precisam ser atualizadas:
+No código, `RealtimeProvider` abre um único `EventSource` em `/events` para toda a área autenticada e entrega cada evento aos tratadores das features. Ao reconectar, refaz as consultas em cache, porque os eventos publicados durante a queda não voltam. Os nomes dos eventos indicam quais consultas precisam ser atualizadas:
 
 | Evento | Consultas invalidadas |
 | --- | --- |
-| `antenna.registered`, `antenna.updated` | Listas de antenas. |
-| `antenna.status_changed` | Listas filtradas por status, bloqueio ou ordenação. |
-| `antenna.blocked`, `antenna.unblocked` | Listas filtradas e bloqueio atual. |
+| `antenna.registered` | Listas de antenas. |
+| `antenna.updated` | Detalhe e listas de antenas. |
+| `antenna.status.changed` | Listas filtradas por status, bloqueio ou ordenação. |
+| `antenna.communication.lost`, `antenna.communication.restored` | Falhas da antena. |
+| `antenna.blocked`, `antenna.unblocked` | Detalhe, listas e bloqueio atual. |
 | `antenna.command.updated` | Último movimento, atividade e última calibração. |
-| `antenna.fault_started`, `antenna.fault_cleared` | Falhas da antena. |
-| `antenna.tracking.updated` | Atividade e consultas de rastreamento. |
+| `antenna.fault.started`, `antenna.fault.cleared` | Falhas da antena. |
+| `tracking.updated` | Atividade e consultas de rastreamento. |
 
 Se a conexão SSE estiver indisponível, o frontend mantém o monitoramento por consultas periódicas à API (*polling*). Nesse modo, as consultas de antenas e da sessão de rastreamento são refeitas a cada cinco segundos. Depois de três erros seguidos, a interface mostra o estado `fallback`. Independentemente do SSE, a agenda de rastreamentos do período é recarregada a cada cinco segundos, e passagens, próxima passagem e meteorologia, a cada 60 s. Os eventos publicados pelo backend estão em [Notificações e SSE](modulos/realtime.md).
 
@@ -113,7 +115,8 @@ As traduções são separadas em um namespace comum e um por feature. O idioma �
 | `src/api/client.ts` | Cliente HTTP e tratamento de erros. |
 | `src/lib/query-client.ts` | Padrões do cache. |
 | `src/features/auth/context/AuthProvider.tsx` | Usuário corrente, login, logout e expiração. |
-| `src/features/antennas/hooks/useAntennaEvents.ts` | Assinatura SSE e atualização do cache. |
+| `src/features/realtime/context/RealtimeProvider.tsx` | Assinatura SSE e reconexão. |
+| `src/features/antennas/api/events.ts`, `src/features/tracking/api/events.ts` | Atualização do cache por evento. |
 | `src/i18n/config.ts` | Namespaces e detecção de idioma. |
 | `eslint.config.js` | Restrição de importação de `components/ui/`. |
 | `nginx.conf` | Arquivos estáticos e encaminhamento de `/api/`. |

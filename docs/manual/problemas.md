@@ -44,8 +44,9 @@ Uma passagem pode ter impedimentos para agendar ou pendências que precisam ser 
 | Antena precisa ser calibrada | Solicite a um administrador a conferência da posição real e a calibração antes da preparação da passagem. |
 | Relógio do controlador defasado | Solicite ao administrador o ajuste em **Configuração** e confira se a pendência foi resolvida. |
 | Passagem fora do alcance de apontamento | A trajetória não cabe nos limites de azimute ou elevação configurados na antena. Uma passagem que cruza o norte é aceita quando cabe nesses limites. Escolha outra passagem ou equipamento compatível. |
+| Passagem exige mais velocidade do que a antena alcança | Entre dois pontos da trajetória, um eixo precisaria girar mais rápido do que a velocidade máxima configurada. É comum em passagens perto do zênite. Escolha outra passagem ou equipamento compatível. |
 | Passagem começa cedo demais | Escolha uma passagem com tempo suficiente para a preparação. |
-| Antena ocupada, sem comunicação ou em falha na preparação | Resolva a condição antes do início da janela. A sessão pode falhar se não conseguir iniciar a tempo. |
+| Antena ocupada, sem comunicação, em falha ou com o buffer de trajetória sem espaço na preparação | Resolva a condição antes do início da janela. A sessão pode falhar se não conseguir iniciar a tempo. |
 | Sessão **Falhou** | Abra seu detalhe, leia **Motivo da falha** e confira o estado da antena. O agendamento não garante a execução. |
 
 ## Informações para solicitar ajuda

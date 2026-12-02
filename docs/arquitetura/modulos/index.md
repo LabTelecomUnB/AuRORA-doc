@@ -15,11 +15,11 @@ O pacote `app/antennas/` reúne o cadastro e os subpacotes da operação física
 
 | Componente | Código | Responsabilidade |
 | --- | --- | --- |
-| [Cadastro e bloqueio](antennas.md) | `app/antennas/`, `blocks/` | Identificação, localização, consulta do estado e bloqueio administrativo. |
+| [Cadastro e bloqueio](antennas.md) | `app/antennas/` | Identificação, localização, consulta do estado e bloqueio administrativo. |
 | [Comandos e execução](commands.md) | `commands/` | Admissão, exclusividade, execução por antena e confirmação pela leitura, inclusive o rastreamento. |
 | [Configuração do controlador](configuration.md) | `configuration/` | Sonda de endereço, leitura com cache e alteração administrativa. |
 | [Telemetria, falhas e posições](telemetry.md) | `telemetry/`, `faults/`, `history/` | Aquisição datada, estado atual, episódios de falha e amostras de posição. |
-| [Notificações e SSE](realtime.md) | `realtime/` | Snapshot, eventos completos de estado e filas dos assinantes. |
+| [Notificações e SSE](realtime.md) | `app/realtime/`, `events.py` | Snapshot, eventos e filas dos assinantes. |
 | [Hardware e barramento MODBUS](hardware.md) | `hardware/`, `aurora_protocol/` | Contrato do gateway, adaptação do protocolo e fila serial compartilhada. |
 
 ## Satélites e rastreamento

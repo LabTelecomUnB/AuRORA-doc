@@ -126,7 +126,7 @@ classDiagram
 | Componente | Contrato público | Responsabilidade |
 | --- | --- | --- |
 | `SatelliteService` | `async list_satellites(criteria: SatelliteQuery) -> tuple[list[Satellite], int]`<br>`async get_satellite(satellite_id: int) -> Satellite`<br>`async search_catalog(query: CatalogQuery) -> CatalogSearch`<br>`async add_satellite(norad_catalog_id: int, actor: User) -> Satellite`<br>`async set_enabled(satellite_id: int, actor: User, *, enabled: bool) -> Satellite`<br>`async delete_satellite(satellite_id: int, actor: User) -> None` | Consulta, busca, cadastra, habilita e exclui satélites. |
-| `OrbitalDataService` | `async get_current(satellite: Satellite, *, now: datetime \| None=None) -> OrbitalElements`<br>`async search_catalog(query: CatalogQuery, *, now: datetime \| None=None) -> list[CatalogEntry]`<br>`async download_unregistered(norad_catalog_id: int, *, now: datetime \| None=None) -> dict[str, Any]` | Serializa acesso ao CelesTrak e aplica intervalos e pausas. |
+| `OrbitalDataService` | `async get_current(satellite: Satellite, *, now: datetime \| None=None) -> OrbitalElements`<br>`async search_catalog(query: CatalogQuery, *, now: datetime \| None=None) -> list[CatalogEntry]`<br>`async download_unregistered(norad_catalog_id: int, *, now: datetime \| None=None) -> GpRecord` | Serializa acesso ao CelesTrak e aplica intervalos e pausas. |
 | `OrbitalRefreshWorker` | `async run(stop: asyncio.Event) -> None`<br>`async refresh_once() -> None` | Atualiza os satélites de sessões agendadas. |
 | `SatelliteRepository` | `async get(satellite_id: int, *, lock: bool=False) -> Satellite \| None`<br>`async add(satellite: Satellite) -> Satellite`<br>`async delete(satellite: Satellite) -> None`<br>`async find_by_norad(norad_catalog_id: int) -> Satellite \| None`<br>`async list_by_norad(norad_catalog_ids: Sequence[int]) -> list[Satellite]`<br>`async list_all(criteria: SatelliteQuery) -> tuple[list[Satellite], int]` | Persistência do catálogo e do último GP. |
 | `OrbitalRequestRepository` | `async get(request_id: int) -> OrbitalRequest \| None`<br>`async add(request: OrbitalRequest) -> OrbitalRequest`<br>`async find_latest_for(satellite_id: int) -> OrbitalRequest \| None`<br>`async list_failures_since_last_download() -> list[OrbitalRequest]`<br>`async delete_requested_before(cutoff: datetime, *, limit: int) -> int` | Histórico de consultas GP e suas falhas. |
@@ -141,7 +141,7 @@ classDiagram
 | `pause_length` | `pause_length(latest: OrbitalRequestOutcome, consecutive_failures: int) -> timedelta` | Calcula a pausa exponencial conforme erro HTTP ou indisponibilidade de rede. |
 | `require_no_pause` | `require_no_pause(failures: Sequence[OrbitalRequest], now: datetime, *, norad_catalog_id: int \| None=None) -> None` | Recusa aquisição enquanto uma pausa global está ativa. |
 | `classify_orbit` | `classify_orbit(*, mean_motion: float, eccentricity: float, inclination_deg: float) -> OrbitType` | Classifica os elementos recebidos como LEO, MEO ou GEO. |
-| `fetch_gp_record` | `async fetch_gp_record(client: httpx.AsyncClient, norad_catalog_id: int) -> dict[str, Any]` | Adquire e valida um registro GP pelo número NORAD. |
+| `fetch_gp_record` | `async fetch_gp_record(client: httpx.AsyncClient, norad_catalog_id: int) -> GpRecord` | Adquire e valida um registro GP pelo número NORAD. |
 | `search_catalog` | `async search_catalog(client: httpx.AsyncClient, query: CatalogQuery) -> list[CatalogEntry]` | Consulta SATCAT e normaliza as entradas do catálogo. |
 
 ## Modelos e tipos

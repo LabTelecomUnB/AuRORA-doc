@@ -222,7 +222,7 @@ classDiagram
     direction TB
     class AuthService {
         <<service>>
-        +login(email, password, context) tuple
+        +login(email, password) tuple
         +logout(session_id) None
     }
     class LoginSessionRepository {
@@ -257,7 +257,7 @@ classDiagram
 
 | Componente | Contrato público | Responsabilidade |
 | --- | --- | --- |
-| `AuthService` | `async authenticate(email: str, password: str) -> User`<br>`async login(email: str, password: str, context: OperationContext) -> tuple[User, LoginSession]`<br>`async logout(session_id: str) -> None` | Valida credenciais, abre sessão e registra o login; revoga a sessão no logout. |
+| `AuthService` | `async authenticate(email: str, password: str) -> User`<br>`async login(email: str, password: str) -> tuple[User, LoginSession]`<br>`async logout(session_id: str) -> None` | Valida credenciais, abre sessão e registra o login; revoga a sessão no logout. |
 | `LoginSessionRepository` | `async create(user_id: int) -> LoginSession`<br>`async refresh(session_id: str) -> LoginSession \| None`<br>`async get(session_id: str) -> LoginSession \| None`<br>`async revoke(session_id: str) -> None`<br>`async revoke_all_for_user(user_id: int) -> None` | Cria, consulta, renova e revoga sessões no Redis. |
 | `LoginSession` | `idle_expires_in(now: datetime) -> int`<br>`absolute_expires_in(now: datetime) -> int` | Identificador, usuário, criação, última atividade e prazos ocioso/absoluto. |
 | `PasswordResetService` | `async request_reset(email: str) -> None`<br>`async confirm_reset(token: str, new_password: str) -> None` | Emite o link e confirma a troca de senha, com auditoria e revogação de sessões. |
@@ -267,10 +267,10 @@ classDiagram
 
 | Função | Contrato | Finalidade |
 | --- | --- | --- |
-| `get_current_user` | `async get_current_user(request: Request, session: Annotated[LoginSession, Depends(get_valid_session)], db: DbDep, sessions: LoginSessionsDep) -> User` | Valida a sessão sem renovar o prazo e consulta a conta ativa. |
-| `get_refreshing_user` | `async get_refreshing_user(request: Request, session: Annotated[LoginSession, Depends(get_refreshed_session)], db: DbDep, sessions: LoginSessionsDep) -> User` | Renova o prazo ocioso e consulta a conta ativa. |
+| `get_current_user` | `async get_current_user(request: Request, session: Annotated[LoginSession, Depends(get_valid_session)], session_factory: SessionFactoryDep, sessions: LoginSessionsDep) -> User` | Valida a sessão sem renovar o prazo e consulta a conta ativa. |
+| `get_refreshing_user` | `async get_refreshing_user(request: Request, session: Annotated[LoginSession, Depends(get_refreshed_session)], session_factory: SessionFactoryDep, sessions: LoginSessionsDep) -> User` | Renova o prazo ocioso e consulta a conta ativa. |
 | `require_role` | `require_role(*roles: UserRole, refresh: bool=False) -> Callable[..., Awaitable[User]]` | Constrói uma dependência que autoriza os perfis informados; com `refresh=True`, usa `get_refreshing_user` e renova o prazo ocioso. |
-| `set_session_cookie` | `set_session_cookie(response: Response, session_id: str, max_age_seconds: int) -> None` | Define o cookie com os atributos de segurança do ambiente. |
+| `set_session_cookie` | `set_session_cookie(response: Response, session_id: str, max_age_seconds: int, settings: Settings) -> None` | Define o cookie com os atributos de segurança do ambiente. |
 | `generate_session_id` | `generate_session_id() -> str` | Gera o identificador opaco de uma sessão. |
 
 ## Modelos e tipos

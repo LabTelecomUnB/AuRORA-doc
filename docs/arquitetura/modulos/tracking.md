@@ -14,7 +14,7 @@ Uma passagem é o intervalo em que o satélite pode ser observado a partir da lo
 | Época orbital | Instante de referência dos elementos orbitais usados no cálculo; sua idade afeta a validade da previsão. Ver [dados orbitais](satellites.md#conceitos-orbitais). |
 | Verificações prévias (*preflight*) | Avaliação da trajetória e das condições da antena antes de reservar ou iniciar a operação. |
 | Antecedência de preparação (*lead time*) | Intervalo anterior à passagem usado para preparar os motores, posicionar a antena e carregar os primeiros pontos. |
-| Horizonte de carga (*lookahead*) | Trecho futuro da trajetória que precisa estar disponível no controlador para que ele continue o movimento enquanto novos pontos são enviados. |
+| Horizonte de carga (*buffer*) | Trecho futuro da trajetória que precisa estar disponível no controlador para que ele continue o movimento enquanto novos pontos são enviados. |
 | Continuidade do azimute (*wrap*) | Tratamento da passagem por 0°/360° para manter a sequência de apontamentos compatível com os limites de curso do equipamento. |
 
 A **sessão de rastreamento** guarda a reserva da passagem e seu plano. O **comando de trajetória** executa esse plano no equipamento. O backend combina as informações dos dois para apresentar a fase e o resultado da operação.
@@ -25,7 +25,7 @@ A **sessão de rastreamento** guarda a reserva da passagem e seu plano. O **coma
 
 O usuário escolhe a antena, o satélite e o início da passagem desejada. O backend encontra a passagem correspondente, determina seu fim e calcula os pontos de apontamento. A prévia apresenta o plano e as condições que precisam ser atendidas, sem criar um agendamento.
 
-Ao agendar, o sistema verifica se a janela está livre e se o plano pode ser reservado. Algumas condições, como a necessidade de calibrar a antena ou sincronizar seu relógio, podem ser resolvidas até a preparação; todas as condições exigidas para iniciar precisam estar atendidas no momento da execução. Essa distinção aparece na API como `can_schedule` e `can_start`. Recusam o agendamento: conflito de janela, passagem fora do alcance de apontamento, início próximo demais, elementos orbitais antigos e antena bloqueada. Um satélite desabilitado também não pode ser agendado.
+Ao agendar, o sistema verifica se a janela está livre e se o plano pode ser reservado. Algumas condições, como a necessidade de calibrar a antena ou sincronizar seu relógio, podem ser resolvidas até a preparação; todas as condições exigidas para iniciar precisam estar atendidas no momento da execução. Essa distinção aparece na API como `can_schedule` e `can_start`. Recusam o agendamento: conflito de janela, passagem fora do alcance de apontamento, passagem que exige velocidade acima do máximo configurado em algum eixo, início próximo demais, elementos orbitais antigos e antena bloqueada. Um satélite desabilitado também não pode ser agendado.
 
 O agendamento é gravado com a janela, a trajetória, a época dos elementos orbitais e o solicitante. A verificação final de sobreposição e bloqueio ocorre com o cadastro da antena protegido por um lock, para coordenar pedidos concorrentes. A trajetória gravada serve à consulta: na preparação, o agendador a recalcula com a localização atual da antena e só cria o comando se a localização não mudar entre o cálculo e o lock. Na implementação, `TrackingService.preview()` produz a prévia e `schedule()` registra a sessão.
 
@@ -35,17 +35,17 @@ A resposta do agendamento é `201` com a sessão criada (`TrackingSessionRespons
 
 Antes da passagem, o agendador recalcula a trajetória com os elementos orbitais armazenados no satélite e verifica novamente as condições de início. Esses elementos são mantidos pela [atualização periódica dos satélites agendados](satellites.md#atualizacao-das-passagens-agendadas); se ainda faltarem elementos quando a janela começar, a sessão falha com `orbital_data_unavailable`. Isso leva em conta a posição e o estado atuais da antena, os limites do controlador, a validade dos elementos orbitais, a calibração, o relógio e o espaço para pontos futuros no controlador.
 
-A calibração é exigida quando não existe uma calibração concluída ou quando houve alarme de driver/motor depois dela. O operador realiza a calibração e o ajuste do relógio por comandos administrativos. O desvio máximo do relógio do controlador é de dois segundos. A trajetória considera a continuidade do azimute, os limites de curso e elevações de 0° a 90°. Como o controlador conta a posição sem dar a volta, `fit_azimuth` desfaz o salto de 360° para 0° e desloca a passagem inteira por voltas completas até caber nos limites de azimute configurados, escolhendo a volta mais próxima da posição atual; uma passagem que cruza o norte só é recusada quando nenhuma volta cabe. Dentro da antecedência de preparação, a margem mínima de início inclui o tempo de deslocamento até o primeiro ponto na velocidade máxima.
+A calibração é exigida quando houve alarme de driver ou de motor sem uma calibração concluída depois dele; sem alarme registrado, não é exigida. O operador realiza a calibração e o ajuste do relógio por comandos administrativos. O desvio máximo do relógio do controlador é de dois segundos. A trajetória considera a continuidade do azimute, os limites de curso e elevações de 0° a 90°. Como o controlador conta a posição sem dar a volta, `fit_azimuth` desfaz o salto de 360° para 0° e desloca a passagem inteira por voltas completas até caber nos limites de azimute configurados, escolhendo a volta mais próxima da posição atual; uma passagem que cruza o norte só é recusada quando nenhuma volta cabe. Dentro da antecedência de preparação, a margem mínima de início inclui o tempo de deslocamento até o primeiro ponto na velocidade máxima.
 
 O agendador verifica as sessões a cada dois segundos, com antecedência padrão de preparação de 180 segundos. Se a antena estiver ocupada, faltarem elementos orbitais ou alguma condição de início não for atendida, aguarda e tenta de novo no próximo ciclo. Se a janela começar sem que as condições sejam atendidas, a sessão termina com falha e registra o motivo.
 
-Quando a preparação pode começar, a criação do comando de trajetória e sua associação à sessão são confirmadas na mesma transação. No código, `TrackingScheduler` coordena essa etapa, `TrackingPlanner` usa Skyfield para o cálculo e `TrackingValidator` avalia as condições. O comando criado é `follow_trajectory`, submetido por `CommandService.submit_locked` sob o lock da antena, com quem agendou a sessão como solicitante; assim, a atividade da antena e o último movimento mostram essa pessoa. A auditoria registra o início como ação do sistema (`antenna.tracking.started`). Os cálculos são executados por `asyncio.to_thread` para não bloquear as demais tarefas.
+Quando a preparação pode começar, a criação do comando de trajetória e sua associação à sessão são confirmadas na mesma transação. No código, `TrackingScheduler` coordena essa etapa, `TrackingPlanner` usa Skyfield para o cálculo e `TrackingValidator` avalia as condições. O comando criado é `follow_trajectory`, submetido por `CommandService.lock_antenna`, sob o lock da antena, com quem agendou a sessão como solicitante; assim, a atividade da antena e o último movimento mostram essa pessoa. A auditoria registra o início como ação do sistema (`antenna.tracking.started`). Os cálculos são executados por `asyncio.to_thread` para não bloquear as demais tarefas.
 
 ### Execução, cancelamento e consulta de passagens
 
 O executor de comandos prepara a antena, carrega os pontos e acompanha o movimento até o fim. A sequência está em [seguir trajetória](commands.md#seguir-trajetoria).
 
-Antes da execução, cancelar remove a sessão da agenda ativa. Durante a execução, cancelar solicita uma parada suave para o comando daquela sessão; a operação é encerrada quando o STOP é confirmado. Uma sessão cuja execução já começou mantém a reserva do restante da janela, inclusive após ser interrompida.
+Antes da execução, cancelar remove a sessão da agenda ativa. Durante a execução, cancelar solicita uma parada suave para o comando daquela sessão; a operação é encerrada quando o STOP é confirmado. Quando o comando termina, por conclusão, falha ou parada, a sessão libera a janela.
 
 A rota de cancelamento é `DELETE /antennas/{antenna_id}/tracking/{session_id}`. O serviço chama `TrackingSession.cancel()` para uma sessão ainda agendada; para uma sessão com comando aberto, solicita STOP. Uma operação já encerrada recusa um novo cancelamento.
 
@@ -59,7 +59,7 @@ O acompanhamento usa duas representações: o **estado persistido da sessão** r
 
 ### Estado persistido da sessão
 
-Uma sessão começa agendada (`scheduled`). Ao criar o comando de trajetória, passa a `started` e mantém o vínculo com esse comando. Cancelamento e falha anteriores à execução são registrados na própria sessão.
+Uma sessão começa agendada (`scheduled`). Ao criar o comando de trajetória, passa a `started` e mantém o vínculo com esse comando. Cancelamento e falha anteriores à execução são registrados na própria sessão. Quando o comando termina, o próximo tick do agendador (a cada 2 s) define o estado final da sessão.
 
 <div class="architecture-diagram" markdown="1" role="region" aria-label="Estado persistido da sessão" data-diagram-width="1200px" tabindex="0">
 
@@ -67,12 +67,15 @@ Uma sessão começa agendada (`scheduled`). Ao criar o comando de trajetória, p
 flowchart LR
     scheduled["Agendada<br/>scheduled"] -->|comando criado| started["Execução delegada ao comando<br/>started"]
     scheduled -->|cancelada antes da execução| cancelled["Cancelada<br/>cancelled"]
-    scheduled -->|não pôde iniciar| failed["Falhou antes da execução<br/>failed"]
+    scheduled -->|não pôde iniciar| failed["Falhou<br/>failed"]
+    started -->|trajetória concluída| completed["Concluída<br/>completed"]
+    started -->|parada confirmada| cancelled
+    started -->|comando falhou| failed
 ```
 
 </div>
 
-Em `started`, o resultado é obtido do comando associado. Por isso, concluir ou interromper o movimento atualiza o comando, e o status persistido da sessão continua sendo `started`. No banco, `scheduled` e `started` reservam a janela; `cancelled` e `failed` preenchem o encerramento da sessão em `finished_at`.
+Em `started`, o progresso é obtido do comando associado. Quando o comando termina, inclusive no reinício ou no encerramento do backend, o tick seguinte do `TrackingScheduler` (`TrackingRepository.close_finished()`) grava na sessão `completed`, `failed` ou `cancelled`; o módulo de antenas não chama o tracking. No banco, `scheduled` e `started` reservam a janela; `completed`, `cancelled` e `failed` preenchem o encerramento da sessão em `finished_at`.
 
 ### Fase da operação
 
@@ -191,17 +194,17 @@ classDiagram
 
 | Função | Contrato | Finalidade |
 | --- | --- | --- |
-| `build_trajectory` | `build_trajectory(satellite: EarthSatellite, observer: GeoLocation, start: datetime, end: datetime, *, interval: timedelta) -> tuple[TrajectoryPoint, ...]` | Amostra a janela, incluindo o instante final, e produz pontos tipados. |
+| `build_trajectory` | `build_trajectory(satellite: EarthSatellite, location: GeoLocation, start: datetime, end: datetime, *, interval: timedelta) -> tuple[TrajectoryPoint, ...]` | Amostra a janela, incluindo o instante final, e produz pontos tipados. |
 | `fit_azimuth` | `fit_azimuth(points: tuple[TrajectoryPoint, ...], configuration: Configuration \| None, *, current_azimuth: Decimal \| None) -> tuple[TrajectoryPoint, ...] \| None` | Desfaz a passagem por 0°/360° e desloca a trajetória por voltas para caber nos limites de azimute; sem configuração, usa 0° a 360°. Devolve `None` quando nenhuma volta cabe. |
-| `plan_issues` | `plan_issues(plan: TrackingPlan, commanded: tuple[TrajectoryPoint, ...] \| None, observed: AntennaState, configuration: Configuration \| None, *, calibration_required: bool, now: datetime, orbital_epoch: datetime, maximum_orbital_age: timedelta, minimum_start_lead_time: timedelta, preparation_lead_time: timedelta, minimum_lookahead: timedelta, maximum_clock_skew: timedelta) -> tuple[TrackingIssue, ...]` | Avalia envelope, idade orbital, margem de início, estado, RTC, calibração e buffer. |
-| `required_slots` | `required_slots(point_count: int, *, interval: timedelta, lookahead: timedelta) -> int` | Calcula a quantidade mínima de slots para o lookahead (em `antennas/commands/steps.py`, usado também pela execução). |
+| `plan_issues` | `plan_issues(plan: TrackingPlan, commanded: tuple[TrajectoryPoint, ...] \| None, observed: AntennaState, configuration: Configuration \| None, *, limits: TrackingLimits, calibration_required: bool, now: datetime, orbital_epoch: datetime) -> tuple[TrackingIssue, ...]` | Avalia alcance de apontamento, velocidade média entre pontos contra a velocidade máxima de cada eixo (`axes_over_velocity`), idade orbital, margem de início, estado, RTC, calibração e buffer. |
+| `required_slots` | `required_slots(point_count: int, *, interval: timedelta, buffer: timedelta) -> int` | Calcula a quantidade mínima de slots para o horizonte de carga (em `antennas/commands/steps.py`, usado também pela execução). |
 | `observer` | `observer(antenna: Antenna) -> GeoLocation` | Converte a localização da antena para o referencial de cálculo orbital. |
 
 ## Modelos e tipos
 
 | Tipo | Campos e valores | Papel no componente |
 | --- | --- | --- |
-| `TrackingStatus` | [`tracking_sessions.status` no dicionário](../dados.md#valores-dos-campos-categoricos) | `scheduled`, `started`, `cancelled`, `failed`. Depois de `started`, o comando decide o resto. |
+| `TrackingStatus` | [`tracking_sessions.status` no dicionário](../dados.md#valores-dos-campos-categoricos) | `scheduled`, `started`, `completed`, `cancelled`, `failed`. O comando decide como uma sessão `started` termina. |
 | `TrackingFailure` | [`tracking_sessions.failure_code` no dicionário](../dados.md#valores-dos-campos-categoricos) | Por que a sessão não começou: `preflight_rejected`, `orbital_data_unavailable`, `antenna_busy`. |
 | `TrackingPhase` | `scheduled`, `preparing`, `running`, `completed`, `failed`, `cancelled` | Fase mostrada na API, derivada da sessão e do comando. |
 | `TrackingPlan` | `window_start: datetime`<br>`window_end: datetime`<br>`interval: timedelta`<br>`points: tuple[TrajectoryPoint, ...]` | Janela, intervalo de amostragem e pontos futuros de apontamento calculados para uma passagem. |
@@ -209,6 +212,8 @@ classDiagram
 | `TrackingRequest` | `window_start: AwareDatetime`<br>`satellite_id: int` | Seleção do satélite e início de passagem; a janela final e a trajetória são determinadas pelo backend. |
 | `TrackingSession` | [Dicionário de `tracking_sessions`](../dados.md#entidade-tracking_sessions) | Agenda e plano; o progresso fica no comando apontado por `command_id`. |
 | `TrackingIssue` | `code: TrackingIssueCode`<br>`context: dict[str, ErrorValue]` | Uma pendência de preflight e os dados necessários para explicá-la. |
+| `TrackingIssueCode` | Recusam o agendamento: `schedule_conflict`, `out_of_pointing_range`, `exceeds_axis_velocity`, `start_too_soon`, `orbital_data_stale`, `antenna_blocked`.<br>Impedem só o início: `antenna_unavailable`, `antenna_faulted`, `antenna_busy`, `configuration_unavailable`, `clock_skew`, `trajectory_buffer_full`, `calibration_required`. | Código da pendência; `TrackingIssue.blocks_scheduling` separa os dois grupos. |
+| `TrackingLimits` | `maximum_orbital_age: timedelta`<br>`minimum_start_lead_time: timedelta`<br>`preparation_lead_time: timedelta`<br>`minimum_buffer: timedelta`<br>`maximum_clock_skew: timedelta` | Limites das verificações, montados em `TrackingRuntime` a partir de `Settings` e das constantes do domínio. |
 | `TrajectoryPoint` | `azimuth: Decimal`<br>`elevation: Decimal`<br>`instant: datetime` | Ponto com azimute/elevação em graus e instante com fuso. |
 | `PassWindow` | `window_start: datetime`<br>`window_end: datetime`<br>`culmination: datetime`<br>`max_elevation_deg: Decimal` | Próxima janela de visibilidade, sem trajetória completa. |
 
@@ -222,9 +227,10 @@ classDiagram
 | `app/tracking/scheduler.py` | `TrackingScheduler` |
 | `app/tracking/repository.py` | `TrackingRepository` |
 | `app/tracking/models.py` | `TrackingSession`, `TrackingStatus`, `TrackingFailure`, `TrackingPhase` |
-| `app/tracking/passes/service.py` | `AntennaPassService`, `observer` |
+| `app/tracking/passes/service.py` | `AntennaPassService` |
+| `app/tracking/observer.py` | `observer` |
 | `app/tracking/policies.py` | `fit_azimuth`, `plan_issues` |
-| `app/tracking/domain.py` | `TrackingPlan`, `TrackingPreview`, `TrackingIssue` |
+| `app/tracking/domain.py` | `TrackingPlan`, `TrackingPreview`, `TrackingIssue`, `TrackingIssueCode`, `TrackingLimits` |
 | `app/tracking/schemas.py` | `TrackingRequest`, respostas |
 | `app/tracking/router.py`, `app/tracking/passes/router.py` | Rotas HTTP, autorização, contratos de resposta e códigos de erro. |
 
